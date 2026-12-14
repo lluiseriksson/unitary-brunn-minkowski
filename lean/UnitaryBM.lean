@@ -446,13 +446,73 @@ theorem thm5_lagrangian_boundary_rigidity (n k : Int) (hkn : k ≤ n) :
   rw [h1, h2, Int.mul_comm]
   omega
 
-/-! ### Theorem 6: Degree-3 Valuation Cone Ordering -/
+/-! ### Theorem 6: All-Degree Spectral Cone, Pure-Basis Refutation, and Degree-3 Sharpening -/
 
-/-- Theorem 6: For EVERY n >= 3, 2(n - 2)/(2n - 3) < 6/5 < 4/3 < pi/2. -/
+/-- Theorem 6(a): Pure upper-index vanishing (c0 = 0, c1 > 0) violates H_{1,1} concavity
+    for every d >= 2. -/
+theorem thm6_pure_basis_c0_zero_fails (d c1 : Int) (hd : 2 ≤ d) (hc1 : 0 < c1) :
+    0 < eigD d 1 1 0 c1 := by
+  rw [thm2_eig_H11_exact]
+  have h1 : 2 * (3 * d + 1) * 0 = 0 := Int.mul_zero _
+  rw [h1, Int.sub_zero]
+  exact Int.mul_pos (by omega) hc1
+
+/-- Theorem 6(b): Pure lower-index vanishing (c0 > 0, c1 = 0) violates H_{2,0} concavity
+    for every d >= 2. -/
+theorem thm6_pure_basis_c1_zero_fails (d c0 : Int) (hd : 2 ≤ d) (hc0 : 0 < c0) :
+    0 < eigD d 2 0 c0 0 := by
+  rw [thm2_eig_Hm0_factor]
+  have h1 : (2 * d - 1) * 0 = 0 := Int.mul_zero _
+  rw [h1, Int.sub_zero, Int.add_zero]
+  have h2 : 2 * (2 * (d - 1) * c0) - 2 * (d - 1) * c0 = 2 * (d - 1) * c0 := by omega
+  have h3 : ((2 : Int) - 1) * (2 * (d - 1) * c0) = 2 * (d - 1) * c0 := by omega
+  rw [h2, h3]
+  exact Int.mul_pos (by omega) hc0
+
+/-- Theorem 6(c): For every n, k, r with k - n <= r, the complement dimension
+    d_r = n - k + r + 2 >= 2 and the spectral window satisfies
+    0 < 2(d_r - 1)/(2d_r - 1) < 1 < 3/2 < 2(3d_r + 1)/(4d_r + 1) < 2. -/
+theorem thm6_all_degree_window_bounds (n k r : Int) (hrkn : k - n ≤ r) :
+    let d := n - k + r + 2
+    2 ≤ d ∧
+    0 < 2 * (d - 1) ∧
+    2 * (d - 1) < 2 * d - 1 ∧
+    3 * (4 * d + 1) < 2 * (2 * (3 * d + 1)) ∧
+    2 * (3 * d + 1) < 2 * (4 * d + 1) := by
+  refine ⟨by omega, by omega, by omega, by omega, by omega⟩
+
+/-- Theorem 6(d): For EVERY n >= 3, the degree-3 spectral necessary cone satisfies
+    2(n - 2)/(2n - 3) < 6/5 < 4/3 < 3/2 < 2(3n - 2)/(4n - 3) < 31415/20000 (< pi/2). -/
 theorem thm6_deg3_cone_ordering (n : Int) (hn : 3 ≤ n) :
     5 * (2 * (n - 2)) < 6 * (2 * n - 3) ∧
     3 * (6 : Int) < 5 * (4 : Int) ∧
-    2 * (4 : Int) * 10000 < 3 * 31415 := by
-  refine ⟨by omega, by omega, by omega⟩
+    2 * (4 : Int) < 3 * (3 : Int) ∧
+    3 * (4 * n - 3) < 2 * (2 * (3 * n - 2)) ∧
+    20000 * (2 * (3 * n - 2)) < 31415 * (4 * n - 3) := by
+  refine ⟨by omega, by omega, by omega, by omega, by omega⟩
+
+/-- Theorem 6(e): Exact degree-3 spectral upper endpoint equals 14/9 at n = 3
+    and decreases strictly with n. -/
+theorem thm6_deg3_upper_monotone (n : Int) :
+    9 * (2 * (3 * (3 : Int) - 2)) = 14 * (4 * (3 : Int) - 3) ∧
+    2 * (3 * (n + 1) - 2) * (4 * n - 3) < 2 * (3 * n - 2) * (4 * (n + 1) - 3) := by
+  constructor
+  · omega
+  · have hL : 2 * (3 * (n + 1) - 2) * (4 * n - 3) =
+              24 * (n * n) - 10 * n - 6 := by
+      have s1 : 2 * (3 * (n + 1) - 2) = 6 * n + 2 := by omega
+      rw [s1, Int.add_mul, Int.mul_sub, Int.mul_sub]
+      have hsq : 6 * n * (4 * n) = 24 * (n * n) := by
+        rw [Int.mul_assoc, Int.mul_left_comm n 4 n, ← Int.mul_assoc]; rfl
+      rw [hsq]; omega
+    have hR : 2 * (3 * n - 2) * (4 * (n + 1) - 3) =
+              24 * (n * n) - 10 * n - 4 := by
+      have s1 : 2 * (3 * n - 2) = 6 * n - 4 := by omega
+      have s2 : 4 * (n + 1) - 3 = 4 * n + 1 := by omega
+      rw [s1, s2, Int.sub_mul, Int.mul_add, Int.mul_add]
+      have hsq : 6 * n * (4 * n) = 24 * (n * n) := by
+        rw [Int.mul_assoc, Int.mul_left_comm n 4 n, ← Int.mul_assoc]; rfl
+      rw [hsq]; omega
+    rw [hL, hR]; omega
 
 end UnitaryBM

@@ -357,11 +357,42 @@ def verify_theorem5_lagrangian_rigidity() -> None:
 
 def verify_theorem6_degree3_cone(pi_lo: Fraction, pi_hi: Fraction) -> None:
     """
-    Theorem 6: Degree-3 unitary valuation cone Val_3^{U(n)}(C^n) (n >= 3).
-    Exact polydisk formula:
-      mu(D(r_1) x ... x D(r_n)) = c1 * pi^2 * sum_{i != j} r_i^2 r_j + c0 * pi^3 * sum_{i<j<l} r_i r_j r_l.
-    Necessary cone bounds: 2(n-2)/(2n-3) <= c1/c0 <= pi/2.
+    Theorem 6: Universal all-degree necessary spectral cone for Val_k^{U(n)}(C^n)
+    (n >= 2, 2 <= k <= 2n - 2), pure-basis refutation, degree-3 spectral sharpening
+    2(n-2)/(2n-3) <= c1/c0 <= 2(3n-2)/(4n-3) < pi/2, and cubic polydisk threshold pi/2.
     """
+    # Part (a): All-degree adjacent-ratio spectral cone & pure-basis refutation
+    for n in range(2, 11):
+        for k in range(2, 2 * n - 1):
+            r_min = max(0, k - n)
+            r_max = (k // 2) - 1
+            assert r_min <= r_max
+            for r in range(r_min, r_max + 1):
+                d_r = n - k + r + 2
+                assert d_r >= 2
+                lo_r = Fraction(2 * (d_r - 1), 2 * d_r - 1)
+                hi_r = Fraction(2 * (3 * d_r + 1), 4 * d_r + 1)
+                assert Fraction(0) < lo_r < Fraction(1) < Fraction(3, 2) < hi_r < Fraction(2)
+                # Pure upper-index (c_r = 0, c_{r+1} = 1) violates H_{1,1} concavity
+                assert eig_D_nu(d_r, 1, 1, Fraction(0), Fraction(1)) == 4 * d_r + 1 > 0
+                # Pure lower-index (c_r = 1, c_{r+1} = 0) violates H_{2,0} concavity
+                assert eig_D_nu(d_r, 2, 0, Fraction(1), Fraction(0)) == 2 * (d_r - 1) > 0
+
+    # Part (b)-(c): Degree-3 strict ordering and polydisk vs spectral separation
+    for n in range(3, 20):
+        lo3 = Fraction(2 * (n - 2), 2 * n - 3)
+        hi3_spec = Fraction(2 * (3 * n - 2), 4 * n - 3)
+        if n == 3:
+            assert hi3_spec == Fraction(14, 9)
+        assert lo3 < Fraction(6, 5) < Fraction(4, 3) < Fraction(3, 2) < hi3_spec < pi_lo / 2 < pi_hi / 2 < Fraction(2)
+        hi3_next = Fraction(2 * (3 * (n + 1) - 2), 4 * (n + 1) - 3)
+        assert hi3_next < hi3_spec
+        # Inside the intermediate gap (hi3_spec, pi_lo/2): H_{1,1} fails while polydisk asymptotic is positive!
+        mid_gap = Fraction(156, 100)
+        assert hi3_spec < mid_gap < pi_lo / 2
+        assert eig_D_nu(n - 1, 1, 1, Fraction(1), mid_gap) > 0
+        assert (pi_lo * Fraction(1) - 2 * mid_gap) > 0
+
     for n in range(3, 15):
         lo3 = Fraction(2 * (n - 2), 2 * n - 3)
         aw_hi3 = Fraction(6, 5)

@@ -68,7 +68,7 @@ jobs:
                   assert not extra, f"Disallowed axioms in {line}: {extra}"
               elif "does not depend on any axioms" in line:
                   count += 1
-          assert count == 19, f"Expected 19 audited theorems, found {count}"
+          assert count == 23, f"Expected 23 audited theorems, found {count}"
           print(f"LEAN_AUDIT_PASS ({count} theorems)")
           PY
 

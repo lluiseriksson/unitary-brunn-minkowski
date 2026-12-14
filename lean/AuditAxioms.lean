@@ -18,4 +18,8 @@ import UnitaryBM
 #print axioms UnitaryBM.thm4_codim2_bounds
 #print axioms UnitaryBM.thm4_codim2_recovers_n2
 #print axioms UnitaryBM.thm5_lagrangian_boundary_rigidity
+#print axioms UnitaryBM.thm6_pure_basis_c0_zero_fails
+#print axioms UnitaryBM.thm6_pure_basis_c1_zero_fails
+#print axioms UnitaryBM.thm6_all_degree_window_bounds
 #print axioms UnitaryBM.thm6_deg3_cone_ordering
+#print axioms UnitaryBM.thm6_deg3_upper_monotone
