@@ -1,0 +1,11 @@
+name = "unitary-brunn-minkowski"
+version = "0.1.0"
+defaultTargets = ["UnitaryBM", "AuditAxioms"]
+
+[[lean_lib]]
+name = "UnitaryBM"
+moreLeanArgs = ["-DwarningAsError=true"]
+
+[[lean_lib]]
+name = "AuditAxioms"
+moreLeanArgs = ["-DwarningAsError=true"]

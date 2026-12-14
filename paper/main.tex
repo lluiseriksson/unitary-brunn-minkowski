@@ -1,0 +1,660 @@
+\documentclass[11pt,a4paper]{article}
+
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage[margin=1in]{geometry}
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage{enumitem}
+\usepackage{microtype}
+\usepackage{xcolor}
+\usepackage[colorlinks=true,linkcolor=blue!60!black,citecolor=blue!60!black,urlcolor=blue!60!black]{hyperref}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+\newcommand{\CC}{\mathbb{C}}
+\newcommand{\RR}{\mathbb{R}}
+\newcommand{\NN}{\mathbb{N}}
+\newcommand{\ZZ}{\mathbb{Z}}
+\newcommand{\QQ}{\mathbb{Q}}
+\newcommand{\KK}{\mathcal{K}}
+\newcommand{\HH}{\mathcal{H}}
+\newcommand{\Val}{\mathrm{Val}}
+\newcommand{\Gr}{\mathrm{Gr}}
+\newcommand{\Kl}{\mathrm{Kl}}
+\newcommand{\vol}{\operatorname{vol}}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\re}{\operatorname{Re}}
+\newcommand{\im}{\operatorname{Im}}
+\newcommand{\EE}{\mathbb{E}}
+
+\title{Asymptotic Sectional Reduction, Universal Complex Refutations, and Spectral Thresholds for Unitary Brunn-Minkowski Inequalities}
+\author{Lluis Eriksson}
+\date{December 14, 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+For a fixed real $k$-dimensional subspace $E \subset \CC^n$ ($n \ge 2$, $1 \le k \le 2n$), consider the unitary projection average (Hermitian quermassintegral)
+\[
+  V_E(K) := \int_{U(n)} \vol_k\bigl(P_{\phi(E)}(K)\bigr)\,d\phi, \qquad K \in \KK(\CC^n),
+\]
+where $d\phi$ is the normalized Haar probability measure on $U(n)$ and $P_{\phi(E)}$ denotes orthogonal projection onto $\phi(E)$. Motivated by the program of Alesker, Bernig, Fu, Abardia, and Wannerer (Calc.\ Var.\ PDE 54, 2015) and Problem 1.45 of the AIM Problem List on Symmetry and Convexity in Geometric Inequalities, we determine when $V_E$ satisfies the $k$-th root Brunn-Minkowski inequality $V_E(K+L)^{1/k} \ge V_E(K)^{1/k} + V_E(L)^{1/k}$ across higher degrees and general subspaces.
+
+First, via exact $U(n)$ Weingarten integration on $\HH_{1,1}(S^{2n-1})$, we prove that the second variation of $V_E(B+tf)^{1/k}$ at the unit ball $B$ is governed by $4n\Theta(E) - k(k-1)(n+1)$, where $\Theta(E) = \sum_{j=1}^{\lfloor k/2 \rfloor}\cos^2\theta_j$ is the quadratic K\"ahler invariant of $E$. While this recovers the sharp degree-$2$ threshold $\cos^2\theta \le (n+1)/(2n)$, it is strictly negative for every subspace $E$ whenever $k \ge 3$, proving that $\HH_{1,1}$ ball perturbations are structurally blind to all higher-degree failures.
+
+Second, for any $(k-2)$-plane $W$ and complex complement $\CC^d \subset W^\perp$ ($d \ge 2$), we introduce the asymptotic sectional reduction $\nu_{E,W}(K) := \lim_{t \to \infty} t^{-(k-2)} V_E(K + t B_W)$. We give a self-contained spherical-harmonic proof that $\nu_{E,W} = \omega_{k-2}(c_0 \mu_{2,0}^{(d)} + c_1 \mu_{2,1}^{(d)})$ satisfies quadratic Brunn-Minkowski on $\KK(\CC^d)$ if and only if $2(d-1)/(2d-1) \le c_1/c_0 \le 2(3d+1)/(4d+1)$, and prove that $k$-th root Brunn-Minkowski for $V_E$ on smooth strictly convex bodies in $\CC^n$ forces this exact window for every admissible $W$.
+
+Third, using conditional Haar invariance on $U(n)$, we establish exact valuation factorizations for two canonical families:
+(i) for every proper complex subspace $E = \CC^m \subset \CC^n$ ($1 \le m \le n-1$, $k = 2m$), $\nu_{\CC^m,\CC^{m-1}} = \frac{d\omega_{2m-2}}{\binom{n}{m}} V_{\CC^1}^{(d)}$, forcing $c_1/c_0 = 2$ universally and refuting Brunn-Minkowski for every $(n,m)$ with the exact two-polydisk deficit $((4+\pi)/8)^{1/(2m)} < 1$, together with the closed-form $SU(2)$ Klain evaluation $\Kl_{V_{\CC^m}}(\CC^{m-1}\oplus P_\theta) = (1+\cos^2\theta)/(2\binom{n}{m})$;
+(ii) for every isotropic or Lagrangian subspace $E = \RR^k \subset \CC^n$ ($2 \le k \le n$), $\nu_{\RR^k,\RR^{k-2}} = \kappa_{n,k} V_{\RR^2}^{(d)}$, forcing $c_1/c_0 = 2(n-k+1)/(2(n-k)+3)$ identically on the lower degenerate-ellipticity boundary.
+
+Fourth, by orthogonal-complement duality, we obtain the exact formula for every codimension-$2$ subspace $E_\theta \subset \CC^n$ ($k = 2n-2$), proving Brunn-Minkowski fails whenever $\cos^2\theta > (5n+2)/(9n-2)$ (recovering $3/4$ at $n=2$), while transitivity resolves $k \in \{1, 2n-1, 2n\}$ positively. Finally, we prove an exact cubic polydisk identity for $\mathrm{Val}_3^{U(n)}(\CC^n)$ ($n \ge 3$) yielding the sharp necessary cone bounds $2(n-2)/(2n-3) \le c_1/c_0 \le \pi/2$. All algebraic, spectral, and exact rational interval bounds are independently machine-checked via zero-float exact rational arithmetic, $50$-digit arithmetic, adversarial unit tests, and $19$ constructive \texttt{Init}-only Lean 4.36.0 theorems.
+\end{abstract}
+
+\section{Introduction and Main Results}
+
+The classical Brunn-Minkowski inequality for the $k$-th intrinsic volume $\mu_k$ on the space $\KK(\RR^N)$ of compact convex bodies in $\RR^N$ states that
+\begin{equation}\label{eq:classical-bm}
+  \mu_k(K + L)^{1/k} \ge \mu_k(K)^{1/k} + \mu_k(L)^{1/k} \qquad \text{for all } K, L \in \KK(\RR^N),
+\end{equation}
+and follows from the Aleksandrov-Fenchel inequality together with Kubota's integral formula expressing $\mu_k(K)$ as a constant multiple of the average of $\vol_k(P_F(K))$ over the full orthogonal Grassmannian $\Gr_k(\RR^N)$ under $O(N)$.
+
+When $\RR^{2n}$ is endowed with its standard Hermitian structure $\CC^n$ and complex structure $J$, the orthogonal group $O(2n)$ restricts to the unitary group $U(n)$. By Alesker's Hermitian Hadwiger theorem~\cite{alesker03}, the space $\Val_k^{U(n)}(\CC^n)$ of continuous, translation-invariant, $U(n)$-invariant valuations of degree $k$ has dimension $\min(\lfloor k/2 \rfloor, \lfloor (2n-k)/2 \rfloor) + 1$, with a distinguished basis of Hermitian intrinsic volumes $\mu_{k,q}$ constructed by Bernig and Fu~\cite{bernig_fu11}. Equivalently, fixing any real $k$-dimensional subspace $E \subset \CC^n$ ($1 \le k \le 2n$), one obtains a geometric $U(n)$-invariant valuation of degree $k$ by averaging orthogonal projections along the unitary orbit of $E$:
+\begin{equation}\label{eq:VE-def}
+  V_E(K) := \int_{U(n)} \vol_k\bigl(P_{\phi(E)}(K)\bigr)\,d\phi, \qquad K \in \KK(\CC^n),
+\end{equation}
+where $d\phi$ is the normalized Haar probability measure on $U(n)$. The central problem of Hermitian Brunn-Minkowski theory, investigated by Abardia and Wannerer~\cite{abardia_wannerer15} for degrees $k \in \{2,3\}$ and highlighted as Problem 1.45 in the AIM Problem List on Symmetry and Convexity in Geometric Inequalities~\cite{aim_symconv}, asks:
+
+\medskip
+\noindent\textbf{Problem (Unitary Brunn-Minkowski Inequality).}
+\emph{For which dimensions $n \ge 2$, degrees $1 \le k \le 2n$, and real $k$-dimensional subspaces $E \subset \CC^n$ does the $k$-th root Brunn-Minkowski inequality}
+\begin{equation}\label{eq:unitary-bm}
+  V_E(K + L)^{1/k} \ge V_E(K)^{1/k} + V_E(L)^{1/k} \qquad \forall K, L \in \KK(\CC^n)
+\end{equation}
+\emph{hold?}
+\medskip
+
+In degree $k = 2$, every real $2$-plane $E \subset \CC^n$ is classified up to $U(n)$ by a single K\"ahler angle $\theta \in [0,\pi/2]$; Abardia and Wannerer~\cite{abardia_wannerer15} proved that \eqref{eq:unitary-bm} (equivalently, the quadratic Aleksandrov-Fenchel inequality) holds for $V_E$ if and only if $0 \le \cos^2\theta \le (n+1)/(2n)$, using an $\HH_{1,1}$ spherical-harmonic perturbation of the Euclidean ball $B$ to prove necessity for $\cos^2\theta > (n+1)/(2n)$. In degree $k = 3$, they proved that \eqref{eq:unitary-bm} and the cubic Aleksandrov-Fenchel inequality hold whenever $0 \le \cos^2\theta \le 3(n+1)/(5n-1)$ via pointwise hyperbolicity of the associated Hessian quadratic form, leaving sharpness in degree $3$ and the entire higher-degree regime $k \ge 4$ (including every proper complex subspace $E = \CC^m \subset \CC^n$ with $m \ge 2$) open.
+
+The purpose of this paper is to explain why the ball-perturbation method breaks down for every $k \ge 3$, to introduce a general asymptotic sectional reduction mechanism that transfers sharp degree-$2$ obstructions into all higher degrees $k \ge 4$, and to resolve the problem across all proper complex subspaces, all codimension-$2$ subspaces above an explicit threshold, all transitivity degrees, all isotropic and Lagrangian subspaces (with respect to their exact boundary position), and the full degree-$3$ unitary valuation cone.
+
+\subsection{Statements of Main Theorems}
+
+Recall that a real $k$-dimensional subspace $E \subset \CC^n$ with orthogonal projection $P_E : \RR^{2n} \to \RR^{2n}$ has principal K\"ahler angles $0 \le \theta_1 \le \dots \le \theta_{\lfloor k/2 \rfloor} \le \pi/2$ (the singular values of $P_E J P_E$ are $\cos\theta_j$, each with multiplicity $2$, plus a zero if $k$ is odd). We define its quadratic K\"ahler invariant by
+\begin{equation}\label{eq:theta-inv}
+  \Theta(E) := \sum_{j=1}^{\lfloor k/2 \rfloor} \cos^2\theta_j = -\frac{1}{2}\tr_{\RR}\bigl((P_E J)^2\bigr) \in \bigl[\max(0, k-n),\, \lfloor k/2 \rfloor\bigr].
+\end{equation}
+Let $B \subset \CC^n$ denote the closed unit Euclidean ball, $\omega_m = \pi^{m/2}/\Gamma(m/2+1)$ the volume of the $m$-dimensional Euclidean unit ball, and $\HH_{p,q}(S^{2n-1})$ the irreducible $U(n)$-representation of harmonic polynomials on $S^{2n-1}$ of bidegree $(p,q)$ in $(z,\bar z)$.
+
+\begin{theorem}[Exact $\HH_{1,1}$ Ball-Perturbation Barrier]\label{thm:ball-barrier}
+Let $n \ge 2$, $2 \le k \le 2n-1$, and $E \in \Gr_k(\CC^n)$. Let $T$ be a nonzero traceless $\CC$-linear Hermitian operator on $\CC^n$, and let $f(u) := \langle T u, u \rangle \in \HH_{1,1}(S^{2n-1})$ be the corresponding spherical harmonic. For $|t|$ sufficiently small so that $h_t(u) = 1 + t f(u)$ is the support function of a smooth strictly convex body $K_t = B + t f$, the second variation of $V_E(K_t)^{1/k}$ at $t = 0$ is given exactly by
+\begin{equation}\label{eq:thm1-exact}
+  \left.\frac{d^2}{dt^2} V_E(B + t f)^{1/k}\right|_{t=0}
+  = \frac{\omega_k^{1/k}\,\tr_{\CC}(T^2)}{k\,n(n^2-1)}\Bigl(4n\,\Theta(E) - k(k-1)(n+1)\Bigr).
+\end{equation}
+Consequently:
+\begin{enumerate}[label=(\alph*),nosep]
+  \item For $k = 2$, the second variation is strictly positive if and only if $\cos^2\theta > (n+1)/(2n)$, recovering the sharp degree-$2$ necessity threshold of~\cite{abardia_wannerer15}.
+  \item For every $k \ge 3$ and every subspace $E \in \Gr_k(\CC^n)$, one has $4n\,\Theta(E) \le 2nk < k(k-1)(n+1)$, so the second variation \eqref{eq:thm1-exact} is strictly negative. Thus $\HH_{1,1}$ perturbations of the Euclidean ball cannot detect any failure of \eqref{eq:unitary-bm} in degree $k \ge 3$.
+\end{enumerate}
+\end{theorem}
+
+To penetrate all degrees $k \ge 4$, we replace ball perturbations by asymptotic cylindrical sections along a $(k-2)$-dimensional subspace $W$.
+
+\begin{theorem}[Universal Asymptotic Sectional Reduction and Degree-$2$ Spectral Window]\label{thm:reduction}
+Let $n \ge 2$, $2 \le k \le 2n-2$, and $E \in \Gr_k(\CC^n)$. Let $W \in \Gr_{k-2}(\CC^n)$ be any $(k-2)$-dimensional real subspace whose complex span $\CC W := W + JW$ has complex codimension $d := n - \dim_{\CC}(\CC W) \ge 2$, and identify $(\CC W)^\perp \cong \CC^d$. Let $B_W$ be the unit Euclidean ball in $W$.
+\begin{enumerate}[label=(\alph*),nosep]
+  \item For every $K \in \KK(\CC^d)$, $t \mapsto V_E(K + t B_W)$ is a polynomial of degree at most $k-2$ in $t \ge 0$, and the asymptotic section valuation
+  \[
+    \nu_{E,W}(K) := \lim_{t \to \infty} t^{-(k-2)} V_E(K + t B_W) = \binom{k}{2} V_E\bigl(K, K, B_W[k-2]\bigr)
+  \]
+  belongs to $\Val_2^{U(d)}(\CC^d)$ with exact expansion
+  \begin{equation}\label{eq:nu-expansion}
+    \nu_{E,W} = \omega_{k-2}\bigl(c_0(E,W)\,\mu_{2,0}^{(d)} + c_1(E,W)\,\mu_{2,1}^{(d)}\bigr),
+  \end{equation}
+  where $c_1(E,W) = \Kl_{V_E}(W \oplus \CC e)$ and $c_0(E,W) = \Kl_{V_E}(W \oplus \RR^2)$ for any complex line $\CC e \subset \CC^d$ and any isotropic $2$-plane $\RR^2 \subset \CC^d$.
+  \item \emph{(Self-contained degree-$2$ characterization)} A valuation $\nu = c_0 \mu_{2,0}^{(d)} + c_1 \mu_{2,1}^{(d)} \in \Val_2^{U(d)}(\CC^d)$ with $c_0 > 0$ and $c_1 \ge 0$ satisfies the quadratic Brunn-Minkowski inequality $\nu(K+L)^{1/2} \ge \nu(K)^{1/2} + \nu(L)^{1/2}$ on $\KK(\CC^d)$ (equivalently, $\nu(K,L)^2 \ge \nu(K,K)\nu(L,L)$) if and only if
+  \begin{equation}\label{eq:spectral-window}
+    \frac{2(d-1)}{2d-1} \le \frac{c_1}{c_0} \le \frac{2(3d+1)}{4d+1}.
+  \end{equation}
+  Moreover, if $c_1/c_0 > \pi/2$, then $\nu$ fails quadratic Brunn-Minkowski on two orthogonal unit complex disks $D_1, D_2 \subset \CC^d$, with exact ratio $\nu(D_1 + D_2) / (4\nu(D_1)) = (2c_1 + \pi c_0)/(4c_1) < 1$.
+  \item \emph{(Sectional reduction principle)} If $V_E$ satisfies the $k$-th root Brunn-Minkowski inequality \eqref{eq:unitary-bm} on smooth strictly convex full-dimensional bodies in $\CC^n$, then $\nu_{E,W}$ satisfies quadratic Brunn-Minkowski on $\KK(\CC^d)$, and therefore $c_0(E,W), c_1(E,W)$ must obey \eqref{eq:spectral-window}.
+\end{enumerate}
+\end{theorem}
+
+Applying Theorem~\ref{thm:reduction} with a conditional Haar factorization yields a complete refutation for all proper complex subspaces in every dimension and degree.
+
+\begin{theorem}[Universal Refutation for All Proper Complex Subspaces and $SU(2)$ Klain Formula]\label{thm:complex}
+Let $n \ge 2$ and $1 \le m \le n-1$, and let $E = \CC^m \subset \CC^n$ ($k = 2m$, $d = n - m + 1 \ge 2$).
+\begin{enumerate}[label=(\alph*),nosep]
+  \item \emph{(Exact valuation factorization)} With $W = \CC^{m-1}$, the asymptotic section valuation satisfies the exact identity
+  \begin{equation}\label{eq:complex-factorization}
+    \nu_{\CC^m,\CC^{m-1}}(K) = \frac{d\,\omega_{2m-2}}{\binom{n}{m}}\,V_{\CC^1}^{(d)}(K) \qquad \forall K \in \KK(\CC^d),
+  \end{equation}
+  where $V_{\CC^1}^{(d)}$ is the complex-line average on $\CC^d$. In particular,
+  \[
+    c_1(\CC^m,\CC^{m-1}) = \frac{1}{\binom{n}{m}}, \qquad
+    c_0(\CC^m,\CC^{m-1}) = \frac{1}{2\binom{n}{m}}, \qquad
+    \frac{c_1(\CC^m,\CC^{m-1})}{c_0(\CC^m,\CC^{m-1})} = 2 > \frac{2(3d+1)}{4d+1}.
+  \]
+  \item \emph{(Universal refutation and exact deficit)} The $2m$-th root Brunn-Minkowski inequality \eqref{eq:unitary-bm} fails for $V_{\CC^m}$ on smooth strictly convex full-dimensional bodies in $\CC^n$ for every $n \ge 2$ and every $1 \le m \le n-1$. Explicitly, for the orthogonal disk-cylinder pair $K_t := t B_{\CC^{m-1}} \times D_m \times \{0\}^{n-m}$ and $L_t := t B_{\CC^{m-1}} \times \{0\} \times D_{m+1} \times \{0\}^{n-m-1}$,
+  \begin{equation}\label{eq:complex-deficit}
+    \lim_{t \to \infty} \frac{V_{\CC^m}(K_t + L_t)^{1/(2m)}}{V_{\CC^m}(K_t)^{1/(2m)} + V_{\CC^m}(L_t)^{1/(2m)}} = \left(\frac{4 + \pi}{8}\right)^{1/(2m)} < 1.
+  \end{equation}
+  \item \emph{(Exact single-angle Klain deformation)} For every $\theta \in [0,\pi/2]$ and $G_\theta := \CC^{m-1} \oplus P_\theta \subset \CC^n$, where $P_\theta \subset \CC^d$ is a real $2$-plane of K\"ahler angle $\theta$,
+  \begin{equation}\label{eq:su2-klain}
+    c_1(G_\theta, \CC^{m-1}) = \Kl_{V_{\CC^m}}(G_\theta) = \frac{1 + \cos^2\theta}{2\binom{n}{m}}.
+  \end{equation}
+\end{enumerate}
+\end{theorem}
+
+Next, orthogonal-complement duality yields an exact closed form for all codimension-$2$ subspaces and a complete resolution of the transitivity degrees.
+
+\begin{theorem}[Orthogonal-Complement Duality, Codimension-$2$ Refutation, and Transitivity Degrees]\label{thm:codim2}
+Let $n \ge 2$.
+\begin{enumerate}[label=(\alph*),nosep]
+  \item \emph{(Exact transitivity regimes)} For $k \in \{1, 2n-1, 2n\}$, $U(n)$ acts transitively on $\Gr_k(\RR^{2n})$, so $V_E$ is a positive multiple of $\mu_k$ for every $E \in \Gr_k(\CC^n)$, and \eqref{eq:unitary-bm} holds universally.
+  \item \emph{(Orthogonal-complement duality)} For every $1 \le k \le 2n-1$ and all $E, G \in \Gr_k(\CC^n)$, $\Kl_{V_E}(G) = \Kl_{V_{E^\perp}}(G^\perp)$. Consequently, every codimension-$2$ subspace $E_\theta \subset \CC^n$ ($k = 2n-2$), indexed by the K\"ahler angle $\theta \in [0,\pi/2]$ of $E_\theta^\perp$, satisfies
+  \begin{equation}\label{eq:codim2-formula}
+    V_{E_\theta} = \frac{1}{4n(n-1)}\Bigl[(2n - 1 - \cos^2\theta)\,\mu_{2n-2,n-2} + 2(n-1)(1 + \cos^2\theta)\,\mu_{2n-2,n-1}\Bigr].
+  \end{equation}
+  \item \emph{(Codimension-$2$ failure regime)} For every $n \ge 2$, the $(2n-2)$-th root Brunn-Minkowski inequality \eqref{eq:unitary-bm} fails for $V_{E_\theta}$ on smooth strictly convex full-dimensional bodies whenever
+  \begin{equation}\label{eq:codim2-threshold}
+    \cos^2\theta > \frac{5n + 2}{9n - 2},
+  \end{equation}
+  recovering the sharp Abardia-Wannerer threshold $3/4$ at $n = 2$. Moreover, explicit two-polydisk failure occurs whenever
+  \begin{equation}\label{eq:codim2-polydisk}
+    \cos^2\theta > \frac{(2n - 1)\pi - 4(n - 1)}{4(n - 1) + \pi}.
+  \end{equation}
+\end{enumerate}
+\end{theorem}
+
+In sharp contrast to complex subspaces, every isotropic or Lagrangian subspace sits with zero margin directly on the lower degenerate-ellipticity boundary of the spectral window \eqref{eq:spectral-window}.
+
+\begin{theorem}[Boundary Rigidity of All Isotropic and Lagrangian Subspaces]\label{thm:lagrangian}
+Let $n \ge 2$ and $2 \le k \le n$, let $E = \RR^k \subset \CC^n$ be an isotropic (and Lagrangian when $k = n$) subspace, and let $W = \RR^{k-2} \subset E$ with complex complement $\CC^d = (\CC W)^\perp$ of dimension $d = n - k + 2 \ge 2$. Then there exists an explicit strictly positive constant $\kappa_{n,k} > 0$ such that
+\begin{equation}\label{eq:lag-factorization}
+  \nu_{\RR^k,\RR^{k-2}}(K) = \kappa_{n,k}\,V_{\RR^2}^{(d)}(K) \qquad \forall K \in \KK(\CC^d),
+\end{equation}
+where $V_{\RR^2}^{(d)}$ is the isotropic $2$-plane average on $\CC^d$. Consequently,
+\begin{equation}\label{eq:lag-ratio}
+  \frac{c_1(\RR^k,\RR^{k-2})}{c_0(\RR^k,\RR^{k-2})} = \frac{2(d - 1)}{2d - 1} = \frac{2(n - k + 1)}{2(n - k) + 3},
+\end{equation}
+so the Reeb-direction symbol $(2d-1)c_1 - 2(d-1)c_0$ vanishes identically for every $n \ge 2$ and every $2 \le k \le n$.
+\end{theorem}
+
+Finally, we determine exact polydisk evaluations and sharp necessary cone bounds for all degree-$3$ unitary valuations.
+
+\begin{theorem}[Degree-$3$ Polydisk Identity and Sharp Necessary Cone Bounds]\label{thm:deg3}
+Let $n \ge 3$ and $\mu = c_0 \mu_{3,0} + c_1 \mu_{3,1} \in \Val_3^{U(n)}(\CC^n)$ with $c_0 > 0$ and $c_1 \ge 0$.
+\begin{enumerate}[label=(\alph*),nosep]
+  \item For every complex polydisk $K(r) = D(r_1) \times \dots \times D(r_n)$ with radii $r_1, \dots, r_n \ge 0$,
+  \begin{equation}\label{eq:deg3-polydisk}
+    \mu\bigl(K(r)\bigr) = c_1 \pi^2 \sum_{1 \le i \ne j \le n} r_i^2 r_j + c_0 \pi^3 \sum_{1 \le i < j < l \le n} r_i r_j r_l.
+  \end{equation}
+  \item If $\mu$ satisfies the cubic Brunn-Minkowski inequality $\mu(K+L)^{1/3} \ge \mu(K)^{1/3} + \mu(L)^{1/3}$ on $\KK(\CC^n)$, then necessarily
+  \begin{equation}\label{eq:deg3-cone}
+    \frac{2(n - 2)}{2n - 3} \le \frac{c_1}{c_0} \le \frac{\pi}{2},
+  \end{equation}
+  with the lower endpoint matching Abardia and Wannerer's sufficient interval $[2(n-2)/(2n-3),\, 6/5]$ and the upper endpoint witnessed asymptotically by $K_t = D_1 + t D_3$, $L_t = D_2 + t D_3$ as $t \to \infty$ (and explicitly at finite $t$ for every $c_1/c_0 > \pi/2$).
+\end{enumerate}
+\end{theorem}
+
+Table~\ref{tab:summary} summarizes the global status established by Theorems~\ref{thm:ball-barrier} through~\ref{thm:deg3} alongside prior degree-$2$ and degree-$3$ results.
+
+\begin{table}[htbp]
+\centering
+\caption{Summary of unitary Brunn-Minkowski behavior across subspaces $E \in \Gr_k(\CC^n)$ ($n \ge 2$).}
+\label{tab:summary}
+\footnotesize
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{@{}llll@{}}
+\toprule
+Subspace family $E \subset \CC^n$ & Degree $k$ & Status of \eqref{eq:unitary-bm} & Mechanism / Reference \\
+\midrule
+Any $E \in \Gr_k(\CC^n)$ & $1, 2n-1, 2n$ & Holds for all $E$ & $U(n)$-transitivity (Thm.~\ref{thm:codim2}(a)) \\
+$2$-planes $P_\theta$ & $k = 2$ & Holds iff $\cos^2\theta \le \frac{n+1}{2n}$ & \cite{abardia_wannerer15}; Thms.~\ref{thm:ball-barrier}, \ref{thm:reduction} \\
+$3$-planes $E_\theta$ & $k = 3$ & Holds for $\cos^2\theta \le \frac{3(n+1)}{5n-1}$ & \cite{abardia_wannerer15}; $\le \pi/2$ (Thm.~\ref{thm:deg3}) \\
+Complex $\CC^m$ ($1 \le m \le n-1$) & $k = 2m$ & Fails for all $(n,m)$ & $c_1/c_0 = 2$, $(\frac{4+\pi}{8})^{1/2m}$ (Thm.~\ref{thm:complex}) \\
+Codim-$2$ $E_\theta$ ($n \ge 2$) & $k = 2n-2$ & Fails for $\cos^2\theta > \frac{5n+2}{9n-2}$ & Duality, $d=2$ section (Thm.~\ref{thm:codim2}) \\
+Isotropic/Lagrangian $\RR^k$ & $2 \le k \le n$ & Exact lower boundary & $c_1/c_0 = \frac{2(n-k+1)}{2(n-k)+3}$ (Thm.~\ref{thm:lagrangian}) \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\section{Preliminaries}
+
+We identify $\CC^n \cong \RR^{2n}$ via $(z_1, \dots, z_n) \mapsto (x_1, y_1, \dots, x_n, y_n)$ where $z_j = x_j + i y_j$, with standard Euclidean inner product $\langle u, v \rangle = \re\langle u, v \rangle_{\CC}$, complex structure $J$ representing multiplication by $i$, and K\"ahler form $\omega(u,v) = \langle J u, v \rangle$. For $K \in \KK(\CC^n)$, its support function is $h_K(u) = \sup_{x \in K} \langle x, u \rangle$ for $u \in S^{2n-1}$. We write $C^\infty_+(\CC^n)$ for the class of full-dimensional convex bodies with $C^\infty$ boundary and strictly positive Gauss curvature.
+
+For any even valuation $\mu \in \Val_k(\RR^{2n})$, Hadwiger's characterization on $k$-dimensional subspaces yields a continuous function $\Kl_\mu : \Gr_k(\RR^{2n}) \to \RR$, called the Klain function of $\mu$, such that $\mu(K) = \Kl_\mu(F)\vol_k(K)$ whenever $K \subset F \in \Gr_k(\RR^{2n})$. By Klain's embedding theorem~\cite{klain00}, an even translation-invariant continuous valuation is uniquely determined by its Klain function. For $V_E$ in \eqref{eq:VE-def}, if $K \subset G \in \Gr_k(\CC^n)$ then $\vol_k(P_{\phi(E)}(K)) = |\det(V_{\phi(E)}^T V_G)| \vol_k(K)$, where $V_F \in \RR^{2n \times k}$ denotes any real matrix whose columns form an orthonormal basis of $F$. Hence
+\begin{equation}\label{eq:klain-VE}
+  \Kl_{V_E}(G) = \int_{U(n)} \bigl|\det\bigl(V_E^T R(\phi)^T V_G\bigr)\bigr|\,d\phi = \Kl_{V_G}(E),
+\end{equation}
+where $R(\phi) \in SO(2n)$ is the real representation of $\phi \in U(n)$, and the symmetry $\Kl_{V_E}(G) = \Kl_{V_G}(E)$ follows from the invariance of Haar measure under $\phi \mapsto \phi^{-1}$ and $|\det(M^T)| = |\det(M)|$.
+
+In degree $k = 2$ on $\CC^d$ ($d \ge 2$), $\Val_2^{U(d)}(\CC^d)$ is $2$-dimensional and spanned by the Hermitian intrinsic volumes $\mu_{2,0}^{(d)}$ and $\mu_{2,1}^{(d)}$ of Bernig and Fu~\cite{bernig_fu11}, uniquely characterized by their Klain functions on $2$-planes $F_\psi \in \Gr_2(\CC^d)$ of K\"ahler angle $\psi \in [0,\pi/2]$:
+\begin{equation}\label{eq:klain-mu2}
+  \Kl_{\mu_{2,0}^{(d)}}(F_\psi) = 1 - \cos^2\psi, \qquad
+  \Kl_{\mu_{2,1}^{(d)}}(F_\psi) = \cos^2\psi,
+\end{equation}
+so that $\mu_{2,0}^{(d)} + \mu_{2,1}^{(d)} = \mu_2^{(d)}$ is the classical second intrinsic volume. Similarly, for $d \ge 3$, $\Val_3^{U(d)}(\CC^d)$ is $2$-dimensional with basis $\mu_{3,0}^{(d)}, \mu_{3,1}^{(d)}$ satisfying $\Kl_{\mu_{3,0}^{(d)}}(F_\psi) = 1 - \cos^2\psi$ and $\Kl_{\mu_{3,1}^{(d)}}(F_\psi) = \cos^2\psi$ on $3$-planes of single K\"ahler angle $\psi$, and $\mu_{3,0}^{(d)} + \mu_{3,1}^{(d)} = \mu_3^{(d)}$~\cite{abardia_wannerer15,bernig_fu11}. For $k = 2n-2$ on $\CC^n$ ($n \ge 2$), $\Val_{2n-2}^{U(n)}(\CC^n)$ is $2$-dimensional with basis $\mu_{2n-2,n-2}, \mu_{2n-2,n-1}$ satisfying $\Kl_{\mu_{2n-2,n-2}}(F_\psi) = 1 - \cos^2\psi$ and $\Kl_{\mu_{2n-2,n-1}}(F_\psi) = \cos^2\psi$, where $\psi$ is the K\"ahler angle of $F_\psi^\perp \in \Gr_2(\CC^n)$.
+
+\section{Proof of Theorem~\ref{thm:ball-barrier}: The \texorpdfstring{$\HH_{1,1}$}{H(1,1)} Ball-Perturbation Barrier}
+
+We first record the exact second variation of volume in $\RR^k$ for a quadratic perturbation of the unit ball.
+
+\begin{lemma}[Second Variation of $k$-Volume for Quadratic Perturbations]\label{lem:2nd-var-Rk}
+Let $k \ge 2$ and let $A \in \mathrm{Sym}^2(\RR^k)$ be a real symmetric $k \times k$ matrix. Define $g(v) := v^T A v$ for $v \in S^{k-1}$. For $|t|$ sufficiently small, let $L_t \subset \RR^k$ be the convex body with support function $h_{L_t}(v) = 1 + t g(v)$. Then
+\begin{equation}\label{eq:2nd-var-Rk}
+  \frac{\vol_k(L_t)}{\omega_k} = 1 + t\,\tr(A) + \frac{t^2}{2(k+2)}\Bigl((k+3)(\tr A)^2 - 2(k+1)\tr(A^2)\Bigr) + O(t^3).
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+For any $C^2$ function $g$ on $S^{k-1}$, the standard Minkowski mixed-volume expansion of $\vol_k(L_t) = \frac{1}{k}\int_{S^{k-1}} (1 + tg)\det(I_{k-1} + t(\overline{\nabla}^2 g + g I_{k-1}))\,d\sigma$ yields
+\[
+  \frac{\vol_k(L_t)}{\omega_k} = 1 + k\,t\,\EE_{S^{k-1}}[g] + \frac{k\,t^2}{2}\,\EE_{S^{k-1}}\Bigl[(k-1)g^2 - |\overline{\nabla} g|^2\Bigr] + O(t^3),
+\]
+where $\EE_{S^{k-1}}$ denotes the normalized spherical average and $\overline{\nabla}$ is the spherical gradient on $S^{k-1}$ (obtained by integrating $\int g \overline{\Delta} g = -\int |\overline{\nabla} g|^2$). For $g(v) = v^T A v$, the Euclidean gradient is $\nabla_{\RR^k} g(v) = 2Av$, whose radial component is $2(v^T A v)v$, so $|\overline{\nabla} g(v)|^2 = 4|Av|^2 - 4(v^T A v)^2 = 4 v^T A^2 v - 4(v^T A v)^2$. Hence
+\[
+  (k-1)g(v)^2 - |\overline{\nabla} g(v)|^2 = (k+3)(v^T A v)^2 - 4 v^T A^2 v.
+\]
+Using the standard $O(k)$-invariant spherical moments $\EE_{S^{k-1}}[v^T M v] = \frac{1}{k}\tr(M)$ and the fourth moment $\EE_{S^{k-1}}[(v^T A v)^2] = \frac{1}{k(k+2)}\bigl((\tr A)^2 + 2\tr(A^2)\bigr)$, we obtain
+\begin{align*}
+  \frac{k}{2}\,\EE_{S^{k-1}}\Bigl[(k-1)g^2 - |\overline{\nabla} g|^2\Bigr]
+  &= \frac{k}{2}\left(\frac{k+3}{k(k+2)}\bigl((\tr A)^2 + 2\tr(A^2)\bigr) - \frac{4}{k}\tr(A^2)\right) \\
+  &= \frac{1}{2(k+2)}\Bigl((k+3)(\tr A)^2 - 2(k+1)\tr(A^2)\Bigr),
+\end{align*}
+and $k\,\EE_{S^{k-1}}[v^T A v] = \tr(A)$, proving \eqref{eq:2nd-var-Rk}.
+\end{proof}
+
+Next, we compute the exact $U(n)$ second-moment averages of a real orthogonal projection $P_E$ against a traceless $\CC$-linear Hermitian matrix $T$.
+
+\begin{lemma}[Complex Decomposition and Exact $U(n)$ Weingarten Averages]\label{lem:weingarten}
+Let $n \ge 2$, $E \in \Gr_k(\CC^n)$ with orthogonal projection $P_E$, and decompose $P_E(z) = A z + B \bar z$ into its $\CC$-linear part $A = \frac{1}{2}(P_E - J P_E J)$ and $\CC$-antilinear part $B = \frac{1}{2}(P_E + J P_E J)$ (identifying $B$ with a complex symmetric $n \times n$ matrix in the standard basis). Then $A$ is Hermitian, $B^T = B$, $A^2 + B \bar B = A$, and
+\begin{equation}\label{eq:AB-traces}
+  \tr_{\CC}(A) = \frac{k}{2}, \qquad
+  \tr_{\CC}(A^2) = \frac{\Theta(E)}{2} + \frac{k}{4}, \qquad
+  \tr_{\CC}(B B^*) = \frac{k}{4} - \frac{\Theta(E)}{2}.
+\end{equation}
+For any traceless $\CC$-linear Hermitian operator $T$ on $\CC^n$ (viewed also as a real symmetric $2n \times 2n$ matrix commuting with $J$), the Haar averages over $\phi \in U(n)$ are:
+\begin{align}
+  \EE_{U(n)}\Bigl[\bigl(\tr_{\RR}(P_{\phi(E)} T)\bigr)^2\Bigr]
+  &= \frac{4\,\tr_{\CC}(T^2)}{n^2 - 1}\left(\tr_{\CC}(A^2) - \frac{(\tr_{\CC} A)^2}{n}\right), \label{eq:wg1}\\
+  \EE_{U(n)}\Bigl[\tr_{\RR}\bigl(P_{\phi(E)} T P_{\phi(E)} T\bigr)\Bigr]
+  &= \frac{2\,\tr_{\CC}(T^2)}{n^2 - 1}\left((\tr_{\CC} A)^2 - \frac{\tr_{\CC}(A^2)}{n}\right)
+   + \frac{2\,\tr_{\CC}(T^2)}{n(n+1)}\,\tr_{\CC}(B B^*). \label{eq:wg2}
+\end{align}
+\end{lemma}
+
+\begin{proof}
+Since $P_E$ is real symmetric and $J^T = -J$, $J^2 = -I$, we have $A^T = A$, $A J = J A$, $B^T = B$, and $B J = -J B$. Thus $A$ is $\CC$-linear Hermitian and $B$ is $\CC$-antilinear with complex symmetric matrix in the standard basis ($B^T = B$, hence $\bar B = B^*$). From $P_E^2 = P_E$, comparing $\CC$-linear parts yields $A^2 + B B^* = A$. Since $\tr_{\RR}(P_E) = k$ and $\tr_{\RR}(B) = 0$ (as $B$ anticommutes with $J$), we have $\tr_{\CC}(A) = \frac{1}{2}\tr_{\RR}(A) = \frac{k}{2}$. Moreover, $(P_E J)^2 = (AJ + BJ)^2 = -A^2 + B B^* + (A B - B A) J^2$, whose $\CC$-linear part is $-A^2 + B B^* = A - 2A^2$. Taking real traces gives
+\[
+  \Theta(E) = -\frac{1}{2}\tr_{\RR}\bigl((P_E J)^2\bigr) = -\tr_{\CC}(A - 2A^2) = 2\tr_{\CC}(A^2) - \frac{k}{2},
+\]
+which immediately yields all three identities in \eqref{eq:AB-traces} via $B B^* = A - A^2$.
+
+Under $\phi \in U(n)$ represented by $U \in U(n)$, $P_{\phi(E)}$ has components $A_U = U A U^*$ and $B_U = U B U^T$. Since $T$ is $\CC$-linear Hermitian (and by unitary invariance we may assume $T$ is real diagonal with $\tr_{\CC}(T) = 0$, so $\bar T = T$), the $\CC$-antilinear cross-terms have zero real trace, giving
+\begin{align*}
+  \tr_{\RR}(P_{\phi(E)} T) &= 2\tr_{\CC}(U A U^* T), \\
+  \tr_{\RR}(P_{\phi(E)} T P_{\phi(E)} T) &= 2\tr_{\CC}(U A U^* T U A U^* T) + 2\tr_{\CC}(U B U^T T \bar U B^* U^* T).
+\end{align*}
+By $U(n)$-invariance and Schur's lemma on the irreducible adjoint representation $\mathfrak{su}(n)$ of traceless Hermitian matrices (which has real dimension $n^2 - 1$), the $U(n)$-invariant quadratic form $T \mapsto \EE_U[(\tr_{\CC}(U A U^* T))^2]$ equals $c_1(A)\,\tr_{\CC}(T^2)$. Summing over an orthonormal basis $\{T_\alpha\}_{\alpha=1}^{n^2-1}$ of $\mathfrak{su}(n)$ yields
+\[
+  (n^2 - 1)c_1(A) = \sum_{\alpha=1}^{n^2-1} (\tr_{\CC}(A T_\alpha))^2 = \tr_{\CC}\!\left(\left(A - \frac{\tr_{\CC} A}{n} I_n\right)^2\right) = \tr_{\CC}(A^2) - \frac{(\tr_{\CC} A)^2}{n},
+\]
+proving \eqref{eq:wg1}. Similarly, $\EE_U[\tr_{\CC}(U A U^* T U A U^* T)] = \alpha (\tr_{\CC} A)^2 + \beta \tr_{\CC}(A^2)$ times $\tr_{\CC}(T^2)$ by invariance and degree-$2$ homogeneity in $A$. Evaluating at $A = I_n$ gives $n^2 \alpha + n \beta = 1$, and evaluating at the rank-$1$ projection $A = e_1 e_1^*$ (where $\tr_{\CC}(U e_1 e_1^* U^* T U e_1 e_1^* U^* T) = (\tr_{\CC}(U e_1 e_1^* U^* T))^2$) gives $\alpha + \beta = \frac{1 - 1/n}{n^2 - 1} = \frac{1}{n(n+1)}$ by \eqref{eq:wg1}. Solving yields $\alpha = \frac{1}{n^2-1}$ and $\beta = -\frac{1}{n(n^2-1)}$, giving the first term of \eqref{eq:wg2}.
+
+Finally, $B \mapsto U B U^T$ is the irreducible representation $\mathrm{Sym}^2(\CC^n)$ of $U(n)$, so the Haar average $\EE_U[\tr_{\CC}(U B U^T T \bar U B^* U^* T)]$ is a scalar multiple $\gamma\,\tr_{\CC}(B B^*)\,\tr_{\CC}(T^2)$. Testing at $B = e_1 e_1^T$ (for which $\tr_{\CC}(B B^*) = 1$ and $U B U^T = u u^T$ with $u = U e_1$ uniform on $S^{2n-1}$) gives
+\[
+  \tr_{\CC}(u u^T T \bar u u^* T) = (u^T T \bar u)(u^* T u) = (u^* T u)^2
+\]
+since $T$ is real diagonal. Thus $\gamma = \EE_{S^{2n-1}}[(u^* T u)^2] / \tr_{\CC}(T^2) = \frac{1}{n(n+1)}$ by the rank-$1$ case of \eqref{eq:wg1}, establishing \eqref{eq:wg2}.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:ball-barrier}]
+For $K_t = B + t f$ with $f(u) = u^T T u$ and any $F = \phi(E)$ with orthonormal basis matrix $V_F \in \RR^{2n \times k}$, the projection $P_F(K_t)$ has support function $h_{P_F(K_t)}(v) = 1 + t v^T A_F v$ on $S^{k-1} \subset F$, where $A_F = V_F^T T V_F$. Notice that $\tr(A_F) = \tr_{\RR}(P_F T)$ and $\tr(A_F^2) = \tr_{\RR}(P_F T P_F T)$. Averaging \eqref{eq:2nd-var-Rk} over $\phi \in U(n)$ and noting that $\EE_{U(n)}[\tr_{\RR}(P_{\phi(E)} T)] = \frac{k}{2n}\tr_{\RR}(T) = 0$ (because $T$ is traceless), we obtain
+\[
+  \frac{V_E(B + t f)}{\omega_k} = 1 + \frac{t^2}{2(k+2)}\,\EE_{U(n)}\Bigl[(k+3)(\tr_{\RR}(P_{\phi(E)} T))^2 - 2(k+1)\tr_{\RR}(P_{\phi(E)} T P_{\phi(E)} T)\Bigr] + O(t^3).
+\]
+Substituting \eqref{eq:AB-traces}, \eqref{eq:wg1}, and \eqref{eq:wg2} into the bracketed expectation (setting $\Theta := \Theta(E)$ and dividing by $\tr_{\CC}(T^2)$) gives
+\begin{align*}
+  &\frac{4(k+3)}{n^2-1}\left(\frac{\Theta}{2} + \frac{k}{4} - \frac{k^2}{4n}\right)
+  - \frac{4(k+1)}{n^2-1}\left(\frac{k^2}{4} - \frac{\Theta}{2n} - \frac{k}{4n}\right)
+  - \frac{4(k+1)}{n(n+1)}\left(\frac{k}{4} - \frac{\Theta}{2}\right) \\
+  &= \frac{1}{n(n^2-1)}\Bigl[
+    (k+3)(2n\Theta + nk - k^2) - (k+1)(nk^2 - 2\Theta - k) - (k+1)(n-1)(k - 2\Theta)
+  \Bigr] \\
+  &= \frac{k+2}{n(n^2-1)}\Bigl(4n\Theta - k(k-1)(n+1)\Bigr).
+\end{align*}
+Taking the $1/k$-th power yields
+\[
+  V_E(B + t f)^{1/k} = \omega_k^{1/k}\left(1 + \frac{t^2\,\tr_{\CC}(T^2)}{2k\,n(n^2-1)}\bigl(4n\Theta - k(k-1)(n+1)\bigr) + O(t^3)\right),
+\]
+and differentiating twice at $t = 0$ proves \eqref{eq:thm1-exact}. For $k = 2$, $4n\Theta - 2(n+1) > 0 \iff \cos^2\theta > (n+1)/(2n)$, giving (a). For every $k \ge 3$, since $\Theta(E) \le \lfloor k/2 \rfloor \le k/2$ and $k - 1 \ge 2$, we have
+\[
+  4n\Theta(E) \le 2nk \le k(k-1)n < k(k-1)(n+1),
+\]
+which proves (b).
+\end{proof}
+
+\section{Proof of Theorem~\ref{thm:reduction}: Asymptotic Sectional Reduction and Degree-\texorpdfstring{$2$}{2} Spectral Window}
+
+\begin{proof}[Proof of Theorem~\ref{thm:reduction}(a)]
+Fix $K \in \KK(\CC^d)$ and any $\phi \in U(n)$. By Minkowski's polynomial expansion in $\phi(E) \cong \RR^k$,
+\[
+  \vol_k\bigl(P_{\phi(E)}(K + t B_W)\bigr) = \sum_{j=0}^{k} \binom{k}{j} V_k\bigl(P_{\phi(E)}(K)[k-j],\, P_{\phi(E)}(B_W)[j]\bigr)\,t^j.
+\]
+Since $B_W$ lies in the $(k-2)$-dimensional subspace $W$, its projection $P_{\phi(E)}(B_W)$ is contained in a subspace of dimension at most $k-2$, so every $k$-dimensional mixed volume with $j \ge k-1$ copies of $P_{\phi(E)}(B_W)$ vanishes identically for all $\phi \in U(n)$. Integrating over $\phi \in U(n)$ gives the finite polynomial identity
+\begin{equation}\label{eq:poly-t}
+  V_E(K + t B_W) = \sum_{j=0}^{k-2} \binom{k}{j} V_E\bigl(K[k-j],\, B_W[j]\bigr)\,t^j,
+\end{equation}
+so $\nu_{E,W}(K) := \lim_{t \to \infty} t^{-(k-2)} V_E(K + t B_W) = \binom{k}{2} V_E(K, K, B_W[k-2])$ exists for all $K \in \KK(\CC^d)$ and defines a continuous, even, translation-invariant valuation of degree $2$ on $\KK(\CC^d)$. Because every $U \in U(d)$ extends to $\widetilde{U} = I_{\CC W} \oplus U \in U(n)$ fixing $W$ pointwise, $\nu_{E,W}$ is $U(d)$-invariant, hence belongs to $\Val_2^{U(d)}(\CC^d)$ and admits the unique representation \eqref{eq:nu-expansion}. To evaluate the coefficients $c_0(E,W)$ and $c_1(E,W)$, let $F \in \Gr_2(\CC^d)$ and let $D_F \subset F$ be a unit disk (area $\pi$). Then $D_F + t B_W$ is the orthogonal product $D_F \times t B_W$ inside the $k$-dimensional subspace $W \oplus F \in \Gr_k(\CC^n)$, which has $k$-volume $\pi \omega_{k-2} t^{k-2}$. Therefore $V_E(D_F + t B_W) = \Kl_{V_E}(W \oplus F)\,\pi \omega_{k-2} t^{k-2}$, whence $\nu_{E,W}(D_F) = \pi \omega_{k-2}\Kl_{V_E}(W \oplus F)$. Testing $F = \CC e$ ($\cos^2\psi = 1$) and $F = \RR^2$ ($\cos^2\psi = 0$) in \eqref{eq:klain-mu2} yields $c_1(E,W) = \Kl_{V_E}(W \oplus \CC e)$ and $c_0(E,W) = \Kl_{V_E}(W \oplus \RR^2)$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:reduction}(b)]
+Let $\nu = c_0 \mu_{2,0}^{(d)} + c_1 \mu_{2,1}^{(d)} \in \Val_2^{U(d)}(\CC^d)$ with $c_0 > 0$, $c_1 \ge 0$, and $d \ge 2$. By \cite[Proposition 4.1 and equation (4.7)]{abardia_wannerer15} (derived from the Rumin-Bernig-Fu differential of invariant normal-cycle forms), for every $C^2$ support function $h$ on $S^{2d-1}$, the polarized valuation satisfies $\nu(h_1, h_2) = \frac{1}{2}\int_{S^{2d-1}} h_1(u)\,D_\nu h_2(u)\,du$, where at any $u \in S^{2d-1}$ with unitary tangent frame $\{e_{\bar 1} = Ju, e_2, e_{\bar 2} = J e_2, \dots, e_d, e_{\bar d} = J e_d\}$ and reverse Weingarten tensor $r = \overline{\nabla}^2 h + h \overline{g}$,
+\begin{equation}\label{eq:Dnu-def}
+  \omega_{2d-2}\,D_\nu(h) = \bigl((2d-1)c_1 - 2(d-1)c_0\bigr)\,r_{\bar 1}^{\bar 1} + (2c_0 - c_1)\sum_{j=2}^{d}\bigl(r_j^j + r_{\bar j}^{\bar j}\bigr).
+\end{equation}
+Let $f \in \HH_{p,q}(S^{2d-1})$ be a spherical harmonic of bidegree $(p,q)$ ($p, q \ge 0$). Since $t \mapsto e^{it} u$ is a unit-speed geodesic on $S^{2d-1}$ with initial velocity $Ju = e_{\bar 1}$ and $f(e^{it} u) = e^{i(p-q)t} f(u)$, differentiating twice at $t = 0$ yields $(\overline{\nabla}^2 f)(e_{\bar 1}, e_{\bar 1}) = -(p-q)^2 f(u)$, hence
+\[
+  r_{\bar 1}^{\bar 1}(f) = \bigl(1 - (p-q)^2\bigr) f.
+\]
+Furthermore, the spherical Laplacian acts on homogeneous harmonic polynomials of degree $p+q$ on $S^{2d-1}$ as $\overline{\Delta} f = -(p+q)(p+q+2d-2) f$, so
+\[
+  \sum_{j=2}^d \bigl(r_j^j + r_{\bar j}^{\bar j}\bigr)(f)
+  = \bigl(\overline{\Delta} f + (2d-1)f\bigr) - r_{\bar 1}^{\bar 1}(f)
+  = \bigl(2(d-1)(1 - p - q) - 4pq\bigr) f,
+\]
+using $(p+q)^2 - (p-q)^2 = 4pq$. Substituting into \eqref{eq:Dnu-def}, $\omega_{2d-2} D_\nu$ acts on $\HH_{p,q}(S^{2d-1})$ by the exact scalar eigenvalue
+\begin{equation}\label{eq:eig-pq}
+  \lambda_{p,q}(c_0, c_1) = \bigl((2d-1)c_1 - 2(d-1)c_0\bigr)\bigl(1 - (p-q)^2\bigr) + (2c_0 - c_1)\bigl(2(d-1)(1 - p - q) - 4pq\bigr).
+\end{equation}
+Direct algebraic evaluation of \eqref{eq:eig-pq} (formalized constructively in Lean~4.36.0 in \texttt{UnitaryBM.lean}, lemmas \texttt{thm2\_eig\_H00\_pos} through \texttt{thm2\_window\_sufficiency}) gives:
+\begin{itemize}[nosep]
+  \item $\lambda_{0,0}(c_0,c_1) = 2(d-1)c_0 + c_1 > 0$;
+  \item $\lambda_{1,0}(c_0,c_1) = \lambda_{0,1}(c_0,c_1) = 0$;
+  \item $\lambda_{1,1}(c_0,c_1) = (4d+1)c_1 - 2(3d+1)c_0$;
+  \item $\lambda_{m,0}(c_0,c_1) = (m-1)\Bigl(m\bigl(2(d-1)c_0 - (2d-1)c_1\bigr) - \bigl(2(d-1)c_0 + c_1\bigr)\Bigr)$ for every integer $m \ge 1$.
+\end{itemize}
+\emph{Necessity of \eqref{eq:spectral-window}:} If $\nu$ satisfies quadratic Brunn-Minkowski on $\KK(\CC^d)$, then for every real-valued $f \in \bigoplus_{p+q \ge 2} \HH_{p,q}(S^{2d-1})$ (orthogonal to $\HH_{0,0}$), the function $t \mapsto \nu(B_{\CC^d} + t f)^{1/2}$ is concave at $t = 0$. Since $\nu(B_{\CC^d}, f) = 0$, this forces $\nu(f,f) = \frac{1}{2}\langle f, D_\nu f \rangle_{L^2} \le 0$, hence $\lambda_{p,q}(c_0, c_1) \le 0$ for all $p + q \ge 2$.
+At $(p,q) = (1,1)$, this requires $(4d+1)c_1 \le 2(3d+1)c_0$.
+If instead $(2d-1)c_1 < 2(d-1)c_0$, then choosing any integer $m > \frac{2(d-1)c_0 + c_1}{2(d-1)c_0 - (2d-1)c_1}$ (and taking $f = \re(z_1^m) \in \HH_{m,0} \oplus \HH_{0,m}$) yields $\lambda_{m,0}(c_0, c_1) > 0$, contradicting $\nu(f,f) \le 0$.
+
+\emph{Sufficiency of \eqref{eq:spectral-window}:} At the lower endpoint $c_1 = \frac{2(d-1)}{2d-1} c_0$, \eqref{eq:eig-pq} simplifies to
+\[
+  \lambda_{p,q} = -\frac{4 d c_0}{2d-1}\bigl((d-1)(p+q-1) + 2pq\bigr) < 0 \qquad \forall p+q \ge 2.
+\]
+At the upper endpoint $c_1 = \frac{2(3d+1)}{4d+1} c_0$, \eqref{eq:eig-pq} simplifies to
+\[
+  \lambda_{p,q} = -\frac{4 d c_0}{4d+1}\Bigl(d\bigl((p-q)^2 + p + q - 2\bigr) + p(p-1) + q(q-1)\Bigr) \le 0 \qquad \forall p+q \ge 2.
+\]
+Since $\lambda_{p,q}(c_0, c_1)$ is linear in $(c_0, c_1)$, every $(c_0, c_1)$ satisfying \eqref{eq:spectral-window} is a nonnegative linear combination of the two endpoints, hence satisfies $\lambda_{p,q}(c_0,c_1) \le 0$ for all $p+q \ge 2$. For any $K, L \in C^\infty_+(\CC^d)$, expanding $h_K = \sum_{p,q} h_{K;p,q}$ and $h_L = \sum_{p,q} h_{L;p,q}$ in $L^2(S^{2d-1})$ gives $\nu(K,L) = \frac{1}{2\omega_{2d-2}}\bigl(\lambda_{0,0} \langle h_{K;0,0}, h_{L;0,0}\rangle - \sum_{p+q \ge 2} |\lambda_{p,q}| \langle h_{K;p,q}, h_{L;p,q}\rangle\bigr)$, a Lorentzian bilinear form of signature $(1, \infty)$. The reverse Cauchy-Schwarz inequality on a Lorentzian space immediately gives $\nu(K,L)^2 \ge \nu(K,K)\nu(L,L)$ (provided $\nu(K,K), \nu(L,L) \ge 0$, which holds since $\nu \ge 0$ on $\KK(\CC^d)$ as $c_0, c_1 > 0$), and hence $\nu(K+L) = \nu(K) + 2\nu(K,L) + \nu(L) \ge (\nu(K)^{1/2} + \nu(L)^{1/2})^2$. By Hausdorff continuity, this extends to all $K, L \in \KK(\CC^d)$.
+
+Finally, for two orthogonal unit complex disks $D_1 \subset \CC e_1$ and $D_2 \subset \CC e_2$ in $\CC^d$, restriction to $\CC^2$ preserves $\mu_{2,0}, \mu_{2,1}$. On $\CC^2$, $\mu_2(D_1 + D_2) = \mu_2(D_1 \times D_2) = \mu_2(D_1) + \mu_1(D_1)\mu_1(D_2) + \mu_2(D_2) = 2\pi + \pi^2$, while for a complex line $\CC u \subset \CC^2$ ($|u_1|^2 + |u_2|^2 = 1$), $P_{\CC u}(D_1 + D_2)$ is a disk of radius $|u_1| + |u_2|$ of area $\pi(|u_1| + |u_2|)^2$. Since $|u_1|^2 \sim \mathrm{Unif}[0,1]$ on $S^3$,
+\begin{equation}\label{eq:two-disk-C2}
+  V_{\CC^1}^{(2)}(D_1 + D_2) = \pi \int_0^1 \bigl(\sqrt{s} + \sqrt{1-s}\bigr)^2 ds = \pi\left(1 + \frac{\pi}{4}\right).
+\end{equation}
+On the other hand, on $\CC^2$, $V_{\CC^1}^{(2)} = \frac{1}{4}\mu_{2,0}^{(2)} + \frac{1}{2}\mu_{2,1}^{(2)}$ (verified from \eqref{eq:klain-mu2} using $\Kl_{V_{\CC^1}^{(2)}}(\CC^1) = \EE_{S^3}[|u_1|^2] = 1/2$ and $\Kl_{V_{\CC^1}^{(2)}}(\RR^2) = 1/4$ proved in Section~\ref{sec:complex}). Solving $\mu_{2,0} + \mu_{2,1} = 2\pi + \pi^2$ and $\frac{1}{4}\mu_{2,0} + \frac{1}{2}\mu_{2,1} = \pi + \pi^2/4$ yields the exact evaluations
+\begin{equation}\label{eq:mu2-disks}
+  \mu_{2,0}^{(d)}(D_1 + D_2) = \pi^2, \qquad \mu_{2,1}^{(d)}(D_1 + D_2) = 2\pi,
+\end{equation}
+while $\mu_{2,0}^{(d)}(D_j) = 0$ and $\mu_{2,1}^{(d)}(D_j) = \pi$. Hence $\nu(D_1) = \nu(D_2) = c_1\pi$ and $\nu(D_1+D_2) = 2c_1\pi + c_0\pi^2$, so $\nu(D_1+D_2) < 4\nu(D_1) \iff c_1/c_0 > \pi/2$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:reduction}(c)]
+Suppose $V_E$ satisfies \eqref{eq:unitary-bm} on $C^\infty_+(\CC^n)$. By Hausdorff density of $C^\infty_+(\CC^n)$ in $\KK(\CC^n)$ and continuity of $V_E$, \eqref{eq:unitary-bm} holds for all $K, L \in \KK(\CC^n)$. Let $K, L \in \KK(\CC^d)$ satisfy $\nu_{E,W}(K) = \nu_{E,W}(L) = a > 0$ (achieved by positive homothety whenever $\nu_{E,W}(K), \nu_{E,W}(L) > 0$). Set $K_t := K + t B_W$ and $L_t := L + t B_W$ for $t > 0$, so $K_t + L_t = (K+L) + 2t B_W$. By part (a),
+\begin{align*}
+  V_E(K_t) &= a\,t^{k-2} + O(t^{k-3}), \qquad V_E(L_t) = a\,t^{k-2} + O(t^{k-3}), \\
+  V_E(K_t + L_t) &= \nu_{E,W}(K+L)\,(2t)^{k-2} + O(t^{k-3}).
+\end{align*}
+Applying \eqref{eq:unitary-bm} to $(K_t, L_t)$, dividing by $t^{(k-2)/k}$, and letting $t \to \infty$ gives
+\begin{align*}
+  2^{(k-2)/k}\,\nu_{E,W}(K+L)^{1/k} \ge 2\,a^{1/k}
+  &\iff \nu_{E,W}(K+L)^{1/k} \ge 2^{2/k}\,a^{1/k} \\
+  &\iff \nu_{E,W}(K+L)^{1/2} \ge 2\,a^{1/2}.
+\end{align*}
+By $2$-homogeneity, this implies $\nu_{E,W}(K+L)^{1/2} \ge \nu_{E,W}(K)^{1/2} + \nu_{E,W}(L)^{1/2}$ for all $K, L \in \KK(\CC^d)$ with $\nu_{E,W}(K), \nu_{E,W}(L) > 0$, and by continuity for all $K, L \in \KK(\CC^d)$. Part (b) now forces \eqref{eq:spectral-window}.
+\end{proof}
+
+\section{Proof of Theorem~\ref{thm:complex}: Universal Complex Refutation and \texorpdfstring{$SU(2)$}{SU(2)} Klain Formula}\label{sec:complex}
+
+\begin{proof}[Proof of Theorem~\ref{thm:complex}(a) and (b)]
+Let $E = \CC^m \subset \CC^n$ ($1 \le m \le n-1$), $W = \CC^{m-1} \times \{0\}^d$, and $\CC^d = \{0\}^{m-1} \times \CC^d$ ($d = n - m + 1 \ge 2$). Represent a Haar-random $\phi \in U(n)$ by a unitary matrix $U \in U(n)$, and let $W_0 \in \CC^{n \times m}$ consist of the first $m$ columns of $U$, so that $\phi(E) = \operatorname{col}(W_0)$ and orthogonal projection onto $\phi(E)$ is isometric to $v \mapsto W_0^* v \in \CC^m$. Decompose $W_0$ by rows as
+\[
+  W_0 = \begin{pmatrix} A \\ Y \end{pmatrix}, \qquad A \in \CC^{(m-1) \times m},\quad Y \in \CC^{d \times m}.
+\]
+The unitarity condition $W_0^* W_0 = I_m$ reads $A^* A + Y^* Y = I_m$. Almost surely, $\operatorname{rank}(A) = m - 1$, so $\ker(A) \subset \CC^m$ is a $1$-dimensional complex line $\CC q$ with unit generator $q \in \CC^m$ ($A q = 0$, $\|q\| = 1$), measurable as a function of $A$ (up to a phase fixed by a measurable section). Decompose $\CC^m = (\CC q)^\perp \oplus \CC q$. For any $x \in \CC^{m-1}$ and $y \in \CC^d$,
+\[
+  W_0^*(t x + y) = t A^* x + Y^* y.
+\]
+Along $\CC q$, the $t x$ term vanishes identically:
+\[
+  \langle W_0^*(t x + y),\, q \rangle_{\CC} = t \langle x, A q \rangle_{\CC} + \langle y, Y q \rangle_{\CC} = \langle y, u \rangle_{\CC},
+\]
+where $u := Y q \in \CC^d$. Moreover,
+\[
+  \|u\|^2 = q^* Y^* Y q = q^*(I_m - A^* A) q = \|q\|^2 - \|A q\|^2 = 1,
+\]
+so $u \in S^{2d-1} \subset \CC^d$ is a unit vector! For any fixed $K \in \KK(\CC^d)$, along $(\CC q)^\perp \cong \CC^{m-1}$ the map $x \mapsto A^* x$ sends $t B_{\CC^{m-1}}$ onto an ellipsoid of real $(2m-2)$-dimensional volume $t^{2m-2} \omega_{2m-2} \det_{\CC}(A A^*)$ (since $|\det_{\RR}(A^*)| = \det_{\CC}(A A^*)$). By Fubini's theorem on $\CC^m = (\CC q)^\perp \oplus \CC q$ and boundedness of $P_{\phi(E)}(K)$, the leading $t^{2m-2}$ coefficient of $\vol_{2m}(W_0^*(K + t B_{\CC^{m-1}}))$ is almost surely
+\[
+  \lim_{t \to \infty} t^{-(2m-2)} \vol_{2m}\bigl(P_{\phi(\CC^m)}(K + t B_{\CC^{m-1}})\bigr) = \omega_{2m-2}\,\det_{\CC}(A A^*)\,\vol_2\bigl(P_{\CC u}(K)\bigr).
+\]
+Now act on the left of $U$ by the subgroup $\{I_{m-1}\} \times U(d) \subset U(n)$: this leaves $A$ (and hence $q$) fixed while multiplying $Y \mapsto V Y$ and $u \mapsto V u$ for Haar-random $V \in U(d)$. By left invariance of Haar measure on $U(n)$, $u$ is uniformly distributed on $S^{2d-1}$ and statistically independent of $A$. Taking expectations yields
+\[
+  \nu_{\CC^m,\CC^{m-1}}(K) = \omega_{2m-2}\,\EE[\det_{\CC}(A A^*)]\,\EE_{u \in S^{2d-1}}\bigl[\vol_2(P_{\CC u}(K))\bigr] = \omega_{2m-2}\,\EE[\det_{\CC}(A A^*)]\,V_{\CC^1}^{(d)}(K).
+\]
+By Cauchy-Binet, $\det_{\CC}(A A^*) = \sum_{j=1}^m |\det(A^{(j)})|^2$, where each $A^{(j)}$ is an $(m-1)\times(m-1)$ principal-row block of $m-1$ orthonormal columns of a Haar unitary matrix in $U(n)$. Since the sum of $|\det(U_{I,J})|^2$ over all $\binom{n}{m-1}$ row subsets $I$ of size $m-1$ equals $1$ (as $U$ is unitary) and all $\binom{n}{m-1}$ subsets are equidistributed under permutation matrices in $U(n)$, we have $\EE[|\det(A^{(j)})|^2] = 1/\binom{n}{m-1}$, hence
+\[
+  \EE[\det_{\CC}(A A^*)] = \frac{m}{\binom{n}{m-1}} = \frac{n - m + 1}{\binom{n}{m}} = \frac{d}{\binom{n}{m}},
+\]
+proving \eqref{eq:complex-factorization}.
+
+To evaluate $c_1(\CC^m,\CC^{m-1})$ and $c_0(\CC^m,\CC^{m-1})$ directly, apply \eqref{eq:complex-factorization} to $K = D_{\CC e_1}$ (unit disk in $\CC e_1 \subset \CC^d$) and $K = D_{\RR^2}$ (unit disk in $\RR e_1 \oplus \RR e_2 \subset \CC^d$):
+\begin{itemize}[nosep]
+  \item For $K = D_{\CC e_1}$: $P_{\CC u}(D_{\CC e_1})$ has radius $|u_1|$ and area $\pi |u_1|^2$, and $\EE_{S^{2d-1}}[|u_1|^2] = 1/d$, giving $c_1(\CC^m,\CC^{m-1}) = \frac{d}{\binom{n}{m}} \cdot \frac{1}{d} = \frac{1}{\binom{n}{m}}$.
+  \item For $K = D_{\RR^2}$: the images of $e_1, e_2$ in $\CC u \cong \CC$ are $\bar u_1, \bar u_2$, whose real $2\times 2$ Jacobian is $|\im(u_1 \bar u_2)| = |u_1|\,|u_2|\,|\sin(\arg u_1 - \arg u_2)|$. By $U(1)^d$-invariance on $S^{2d-1}$, $\phi := \arg u_1 - \arg u_2$ is uniform on $[0,2\pi]$ and independent of $(|u_1|^2, |u_2|^2)$, with $\EE[|\sin\phi|] = 2/\pi$. Setting $s = |u_1|^2 + |u_2|^2$ and $r = |u_1|^2 / s$, the unitary invariance of $S^{2d-1}$ implies $r \sim \mathrm{Unif}[0,1]$ independent of $s$ (for $d=2$, $s \equiv 1$; for $d \ge 3$, $s \sim \mathrm{Beta}(2, d-2)$), so $\EE[s] = 2/d$ and $\EE[\sqrt{r(1-r)}] = \pi/8$. Multiplying yields
+  \begin{equation}\label{eq:im-dirichlet}
+    \EE_{S^{2d-1}}\bigl[|\im(u_1 \bar u_2)|\bigr] = \frac{2}{\pi} \cdot \frac{2}{d} \cdot \frac{\pi}{8} = \frac{1}{2d}.
+  \end{equation}
+  Hence $c_0(\CC^m,\CC^{m-1}) = \frac{d}{\binom{n}{m}}\cdot\frac{1}{2d} = \frac{1}{2\binom{n}{m}}$, so $c_1/c_0 = 2$.
+\end{itemize}
+Since $2 - \frac{2(3d+1)}{4d+1} = \frac{2d}{4d+1} > 0$ for all $d \ge 2$, Theorem~\ref{thm:reduction}(c) implies that \eqref{eq:unitary-bm} fails on smooth strictly convex full-dimensional bodies in $\CC^n$. For the explicit pair $K_t = t B_{\CC^{m-1}} \times D_m \times \{0\}^{n-m}$ and $L_t = t B_{\CC^{m-1}} \times \{0\} \times D_{m+1} \times \{0\}^{n-m-1}$, using \eqref{eq:poly-t}, \eqref{eq:complex-factorization}, and \eqref{eq:mu2-disks},
+\begin{align*}
+  \lim_{t \to \infty} \frac{V_{\CC^m}(K_t + L_t)^{1/(2m)}}{V_{\CC^m}(K_t)^{1/(2m)} + V_{\CC^m}(L_t)^{1/(2m)}}
+  &= \frac{\bigl(2^{2m-2}\,\nu_{\CC^m,\CC^{m-1}}(D_m + D_{m+1})\bigr)^{1/(2m)}}{2\,\nu_{\CC^m,\CC^{m-1}}(D_m)^{1/(2m)}} \\
+  &= \left(\frac{\nu_{\CC^m,\CC^{m-1}}(D_m + D_{m+1})}{4\,\nu_{\CC^m,\CC^{m-1}}(D_m)}\right)^{1/(2m)}
+   = \left(\frac{4 + \pi}{8}\right)^{1/(2m)} < 1,
+\end{align*}
+proving \eqref{eq:complex-deficit}. By Hausdorff continuity of $V_{\CC^m}$, for sufficiently large $t$ and sufficiently small $\varepsilon > 0$, any smooth strictly convex $\varepsilon$-approximation of $K_t + \varepsilon B$ and $L_t + \varepsilon B$ strictly violates \eqref{eq:unitary-bm}.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:complex}(c)]
+By the symmetry \eqref{eq:klain-VE}, $c_1(G_\theta, \CC^{m-1}) = \Kl_{V_{G_\theta}}(\CC^m) = \Kl_{V_{\CC^m}}(G_\theta)$. Applying the exact factorization \eqref{eq:complex-factorization} to a unit disk in $P_\theta = \operatorname{span}_{\RR}\{e_1, \cos\theta\, i e_1 + \sin\theta\, e_2\} \subset \CC^d$ yields
+\begin{align*}
+  \Kl_{V_{\CC^m}}(G_\theta)
+  &= \frac{d}{\binom{n}{m}}\,\EE_{u \in S^{2d-1}}\bigl[|\im(\bar u_1 (i \cos\theta\, u_1 + \sin\theta\, u_2))|\bigr] \\
+  &= \frac{d}{\binom{n}{m}}\,\EE_{u \in S^{2d-1}}\bigl[|\cos\theta\,|u_1|^2 + \sin\theta\,\im(\bar u_1 u_2)|\bigr].
+\end{align*}
+Write $s = |u_1|^2 + |u_2|^2$ and $(w_1, w_2) = s^{-1/2}(u_1, u_2) \in S^3 \subset \CC^2$, which is uniformly distributed on $S^3$ and independent of $s$ (with $\EE[s] = 2/d$). Observe that
+\[
+  \cos\theta\,|w_1|^2 + \sin\theta\,\im(\bar w_1 w_2) = \begin{pmatrix} \bar w_1 & \bar w_2 \end{pmatrix} M(\theta) \begin{pmatrix} w_1 \\ w_2 \end{pmatrix},
+  \qquad M(\theta) := \begin{pmatrix} \cos\theta & -\frac{i}{2}\sin\theta \\ \frac{i}{2}\sin\theta & 0 \end{pmatrix}.
+\]
+The $2 \times 2$ Hermitian matrix $M(\theta)$ has $\tr M(\theta) = \cos\theta$ and $\det M(\theta) = -\frac{1}{4}\sin^2\theta$, so its discriminant is $\cos^2\theta + \sin^2\theta = 1$, and its exact eigenvalues are $\lambda_+ = \frac{1+\cos\theta}{2} \ge 0$ and $\lambda_- = -\frac{1-\cos\theta}{2} \le 0$. By $SU(2)$-invariance of the uniform measure on $S^3$, setting $b := \frac{1-\cos\theta}{2} \in [0, 1/2]$ and $a := \frac{1+\cos\theta}{2} = 1 - b$, the quadratic form has the same law as $a \tau - b(1-\tau) = \tau - b$ with $\tau \sim \mathrm{Unif}[0,1]$. Therefore,
+\begin{align*}
+  \EE_{S^3}\bigl[|\cos\theta\,|w_1|^2 + \sin\theta\,\im(\bar w_1 w_2)|\bigr]
+  &= \int_0^1 |\tau - b|\,d\tau = \frac{b^2 + (1-b)^2}{2} \\
+  &= \frac{(1-\cos\theta)^2 + (1+\cos\theta)^2}{8} = \frac{1 + \cos^2\theta}{4}.
+\end{align*}
+Multiplying by $\frac{d}{\binom{n}{m}} \cdot \EE[s] = \frac{d}{\binom{n}{m}}\cdot\frac{2}{d} = \frac{2}{\binom{n}{m}}$ proves \eqref{eq:su2-klain}.
+\end{proof}
+
+\section{Proof of Theorem~\ref{thm:codim2}: Duality, Codimension-\texorpdfstring{$2$}{2} Failure, and Transitivity}
+
+\begin{proof}[Proof of Theorem~\ref{thm:codim2}]
+(a) For $k = 2n$, $V_{\CC^n} = \vol_{2n} = \mu_{2n}$. For $k = 1$ (real lines) and $k = 2n-1$ (real hyperplanes, parametrized by their unit normal $u \in S^{2n-1}$), $U(n)$ acts transitively on $S^{2n-1}$, hence on $\Gr_1(\RR^{2n})$ and $\Gr_{2n-1}(\RR^{2n})$. Thus $V_E$ equals the $O(2n)$-average, which is a positive multiple of $\mu_k$ by Kubota's formula, so \eqref{eq:unitary-bm} holds by \eqref{eq:classical-bm}.
+
+(b) Let $E, G \in \Gr_k(\RR^{2n})$ with orthonormal basis matrices $V_E, V_G \in \RR^{2n \times k}$, and choose orthonormal basis matrices $V_{E^\perp}, V_{G^\perp} \in \RR^{2n \times (2n-k)}$ for their orthogonal complements. Then $Q_E := [V_E, V_{E^\perp}]$ and $Q_G := [V_G, V_{G^\perp}]$ lie in $O(2n)$, so $M := Q_E^T Q_G = \begin{pmatrix} A & B \\ C & D \end{pmatrix} \in O(2n)$ with $A = V_E^T V_G$ and $D = V_{E^\perp}^T V_{G^\perp}$. By the CS decomposition of an orthogonal matrix (or directly from $I_k - A^T A = C^T C$ and $I_{2n-k} - D^T D = B^T B$, noting that $C^T C$ and $B^T B = I - D^T D$ share the same nonzero eigenvalues because $C C^T = I - D D^T$ has the same nonzero eigenvalues as $I - D^T D$, while $A A^T = I - B B^T$), the multiset of singular values of $A$ strictly below $1$ coincides with that of $D$. Taking products of singular values yields $|\det(V_E^T V_G)| = |\det(V_{E^\perp}^T V_{G^\perp})|$. Integrating against $R(\phi)$ over $\phi \in U(n)$ (and using $(\phi(E))^\perp = \phi(E^\perp)$) proves $\Kl_{V_E}(G) = \Kl_{V_{E^\perp}}(G^\perp)$.
+
+For $k = 2n-2$, let $E_\theta, G_\psi \in \Gr_{2n-2}(\CC^n)$ have $2$-dimensional orthogonal complements $E_\theta^\perp, G_\psi^\perp \in \Gr_2(\CC^n)$ of K\"ahler angles $\theta, \psi \in [0,\pi/2]$. By duality and the explicit degree-$2$ formula~\cite[Lemma 3.1]{abardia_wannerer15} (also verifiable directly from $c_1(\CC^1) = 1/n$, $c_0(\CC^1) = 1/(2n)$, and the classical intrinsic volume identity $\mu_2 = \mu_{2,0} + \mu_{2,1}$),
+\[
+  \Kl_{V_{E_\theta}}(G_\psi) = \Kl_{V_{E_\theta^\perp}}(G_\psi^\perp)
+  = \frac{1}{4n(n-1)}\Bigl[(2n - 1 - \cos^2\theta)(1 - \cos^2\psi) + 2(n-1)(1 + \cos^2\theta)\cos^2\psi\Bigr].
+\]
+By Klain's embedding theorem and the Klain functions of $\mu_{2n-2,n-2}, \mu_{2n-2,n-1}$, this establishes \eqref{eq:codim2-formula}.
+
+(c) Apply Theorem~\ref{thm:reduction} to $E_\theta \in \Gr_{2n-2}(\CC^n)$ with $W = \CC^{n-2}$ ($k - 2 = 2n - 4$, $d = n - (n-2) = 2$). For $G_1 = W \oplus \CC e_{n-1} = \CC^{n-1}$ we have $G_1^\perp = \CC e_n$ ($\cos^2\psi = 1$), and for $G_0 = W \oplus (\RR e_{n-1} \oplus \RR e_n)$ we have $G_0^\perp = i\RR e_{n-1} \oplus i\RR e_n$ ($\cos^2\psi = 0$). Hence \eqref{eq:codim2-formula} gives
+\[
+  c_0(E_\theta, \CC^{n-2}) = \frac{2n - 1 - \cos^2\theta}{4n(n-1)}, \qquad
+  c_1(E_\theta, \CC^{n-2}) = \frac{2(n-1)(1 + \cos^2\theta)}{4n(n-1)}.
+\]
+At $d = 2$, the upper boundary of \eqref{eq:spectral-window} is $2(3\cdot 2 + 1)/(4\cdot 2 + 1) = 14/9$. Checking the ratio gives
+\[
+  \frac{c_1(E_\theta, \CC^{n-2})}{c_0(E_\theta, \CC^{n-2})} > \frac{14}{9}
+  \iff 18(n-1)(1 + \cos^2\theta) > 14(2n - 1 - \cos^2\theta)
+  \iff \cos^2\theta > \frac{5n + 2}{9n - 2},
+\]
+proving \eqref{eq:codim2-threshold}. At $n = 2$, $(5\cdot 2 + 2)/(9\cdot 2 - 2) = 12/16 = 3/4$. Similarly, the explicit two-disk criterion $c_1/c_0 > \pi/2$ of Theorem~\ref{thm:reduction}(b) becomes $4(n-1)(1 + \cos^2\theta) > \pi(2n - 1 - \cos^2\theta)$, which rearranges to \eqref{eq:codim2-polydisk}.
+\end{proof}
+
+\section{Proof of Theorem~\ref{thm:lagrangian}: Boundary Rigidity of All Isotropic and Lagrangian Subspaces}
+
+\begin{proof}[Proof of Theorem~\ref{thm:lagrangian}]
+Let $n \ge 2$, $2 \le k \le n$, $E = \RR^k = \operatorname{span}_{\RR}\{e_1, \dots, e_k\} \subset \CC^n$, $W = \RR^{k-2} = \operatorname{span}_{\RR}\{e_1, \dots, e_{k-2}\}$, and $\CC^d = (\CC W)^\perp = \operatorname{span}_{\CC}\{e_{k-1}, \dots, e_n\}$ ($d = n - k + 2 \ge 2$). Let $U \in U(n)$ be Haar-random and let $W_0 \in \CC^{n \times k}$ be its first $k$ columns. Then $\phi(E)$ has real orthonormal basis given by the columns of $W_0$, and orthogonal projection onto $\phi(E)$ is isometric to $v \mapsto \re(W_0^* v) \in \RR^k$. Decompose $W_0$ by rows into
+\[
+  W_0 = \begin{pmatrix} A \\ Y \end{pmatrix}, \qquad A \in \CC^{(k-2) \times k},\quad Y \in \CC^{d \times k},
+\]
+so $A^* A + Y^* Y = I_k$. For $x \in \RR^{k-2}$ and $y \in \CC^d$,
+\[
+  \re\bigl(W_0^*(t x + y)\bigr) = t\,X x + \re(Y^* y), \qquad X := (\re A)^T \in \RR^{k \times (k-2)}.
+\]
+Almost surely, $\operatorname{rank}(X) = k - 2$, so $(\operatorname{col} X)^\perp \subset \RR^k$ is a $2$-dimensional real subspace with an orthonormal basis $Q = [q_1, q_2] \in \RR^{k \times 2}$ chosen measurably as a function of $A$. By construction, $X^T Q = (\re A) Q = 0$, which means
+\begin{equation}\label{eq:AQ-pure-imag}
+  A q_j = i\,(\im A) q_j \qquad (j = 1, 2).
+\end{equation}
+Define the two complex vectors $w_1 := Y q_1 \in \CC^d$ and $w_2 := Y q_2 \in \CC^d$. Their Hermitian inner product is
+\begin{equation}\label{eq:lag-miracle}
+  \langle w_1, w_2 \rangle_{\CC} = q_1^T Y^* Y q_2 = q_1^T(I_k - A^* A) q_2
+  = -(A q_1)^*(A q_2) = -q_1^T (\im A)^T (\im A) q_2 \in \RR,
+\end{equation}
+where we used $q_1^T q_2 = 0$ and \eqref{eq:AQ-pure-imag} (the factors $(-i)(i) = 1$ cancel). Hence $\im\langle w_1, w_2 \rangle_{\CC} = 0$ identically! That is, the $2 \times 2$ Gram matrix $G(A) := (\langle w_a, w_b \rangle_{\CC})_{a,b=1}^2 = I_2 - Q^T (\im A)^T (\im A) Q$ is real symmetric, and the real $2$-plane $F(A,Y) := \operatorname{span}_{\RR}\{w_1, w_2\} \subset \CC^d$ is isotropic (K\"ahler angle $\pi/2$) whenever $\det G(A) > 0$.
+
+To verify $\det G(A) > 0$ almost surely, note that $G(A) = (Y Q)^*(Y Q)$ has rank $2$ whenever $Y Q \in \CC^{d \times 2}$ has rank $2$. Since $Y^* Y = I_k - A^* A$ has nullity at most $\operatorname{rank}(A) \le k-2$, $\operatorname{rank}(Y) \ge \min(k, d) \ge 2$ almost surely; in fact, on the unitary Stiefel manifold of $n \times k$ frames, the condition that $\det(I_2 - Q^T(\im A)^T(\im A)Q) = 0$ defines a proper real-algebraic subvariety (since for $U = I_n$ we have $A = [I_{k-2}, 0]$, $\im A = 0$, and $G(A) = I_2$ with $\det G(A) = 1 > 0$), hence has Haar measure zero.
+
+On $\RR^k = \operatorname{col}(X) \oplus \operatorname{col}(Q)$, the $t x$ term vanishes along $\operatorname{col}(Q)$ because $Q^T X = 0$. Along $\operatorname{col}(X)$, $t X(B_{\RR^{k-2}})$ has $(k-2)$-volume $t^{k-2}\omega_{k-2}\sqrt{\det(X^T X)}$. Along $\operatorname{col}(Q)$, the map $y \mapsto Q^T \re(Y^* y) = (\re\langle y, w_1\rangle_{\CC}, \re\langle y, w_2\rangle_{\CC})$ equals $G(A)^{1/2}$ composed with orthogonal projection onto the isotropic $2$-plane $F(A,Y) \subset \CC^d$. By Fubini's theorem, almost surely
+\[
+  \lim_{t \to \infty} t^{-(k-2)} \vol_k\bigl(P_{\phi(\RR^k)}(K + t B_{\RR^{k-2}})\bigr)
+  = \omega_{k-2}\sqrt{\det(X^T X)\det G(A)}\,\vol_2\bigl(P_{F(A,Y)}(K)\bigr).
+\]
+Acting on the left of $U$ by $\{I_{k-2}\} \times U(d)$ leaves $A$ (hence $X, Q, G(A)$) fixed while rotating $F(A,Y) \mapsto V F(A,Y)$ uniformly across the isotropic $2$-Grassmannian $\Gr_2(\pi/2; \CC^d)$. Taking expectations yields \eqref{eq:lag-factorization} with
+\[
+  \kappa_{n,k} := \omega_{k-2}\,\EE\Bigl[\sqrt{\det(X^T X)\det G(A)}\Bigr] > 0.
+\]
+Finally, by \cite[Lemma 3.1]{abardia_wannerer15} (or setting $\theta = \pi/2$ in \eqref{eq:codim2-formula} at $n = d$), $V_{\RR^2}^{(d)} = \frac{1}{4d(d-1)}\bigl((2d-1)\mu_{2,0}^{(d)} + 2(d-1)\mu_{2,1}^{(d)}\bigr)$, which gives \eqref{eq:lag-ratio} and annihilates the Reeb-direction symbol $(2d-1)c_1 - 2(d-1)c_0$ identically.
+\end{proof}
+
+\section{Proof of Theorem~\ref{thm:deg3}: Degree-\texorpdfstring{$3$}{3} Polydisk Identity and Cone Bounds}
+
+\begin{proof}[Proof of Theorem~\ref{thm:deg3}]
+(a) Write $K(r) = \sum_{j=1}^n r_j D_j$, where $D_j$ is the unit disk in $\CC e_j$. By $3$-homogeneity, symmetry, and $U(n)$-invariance of the polarization of $\mu = c_0 \mu_{3,0} + c_1 \mu_{3,1}$ (and noting $\mu(D_j) = 0$ since $\dim_{\RR} D_j = 2 < 3$),
+\[
+  \mu\bigl(K(r)\bigr) = 3\mu(D_1, D_1, D_2)\sum_{1 \le i \ne j \le n} r_i^2 r_j + 6\mu(D_1, D_2, D_3)\sum_{1 \le i < j < l \le n} r_i r_j r_l.
+\]
+We evaluate both coefficients for $\mu_{3,0}$ and $\mu_{3,1}$ separately:
+\begin{itemize}[nosep]
+  \item For $D_1 + D_2 \subset \CC^2 \times \{0\}^{n-2}$: every real $3$-plane $F \subset \CC^2$ necessarily contains a complex line (since $\dim_{\RR}(F \cap J F) \ge 3 + 3 - 4 = 2$), hence has K\"ahler angle $\psi = 0$ ($\cos^2\psi = 1$). Since $\Kl_{\mu_{3,0}}(F) = 1 - \cos^2\psi = 0$ on all $3$-planes in $\CC^2$, the restriction of $\mu_{3,0}$ to $\CC^2$ vanishes identically by Klain's theorem! Thus $\mu_{3,0}(D_1, D_1, D_2) = 0$.
+  \item For $\mu_{3,1}(D_1, D_2, D_3)$: by multilinearity, $6\mu_{3,1}(D_1, D_2, D_3)$ is the coefficient of $r_1 r_2 r_3$ in $\mu_{3,1}(r_1 D_1 + r_2 D_2 + r_3 D_3)$. Approximating each disk $D_j$ in $\CC e_j$ by a Minkowski sum of line segments (zonotopes) $Z_j = \sum_{\alpha} I_{j,\alpha}$ inside $\CC e_j$, every mixed term $\mu_{3,1}(I_{1,\alpha}, I_{2,\beta}, I_{3,\gamma})$ evaluates $\mu_{3,1}$ on a $3$-dimensional box spanned by one segment from each of three mutually orthogonal complex lines $\CC e_1, \CC e_2, \CC e_3$. The real $3$-plane spanned by any three nonzero vectors from $\CC e_1, \CC e_2, \CC e_3$ is isotropic ($\omega = 0$, $\cos^2\psi = 0$), on which $\Kl_{\mu_{3,1}} = \cos^2\psi = 0$. Hence $\mu_{3,1}(I_{1,\alpha}, I_{2,\beta}, I_{3,\gamma}) = 0$ for every triple, and by continuity $\mu_{3,1}(D_1, D_2, D_3) = 0$.
+  \item Finally, $\mu_3 = \mu_{3,0} + \mu_{3,1}$ is the classical third intrinsic volume, which is multiplicative on orthogonal products: using $\mu_0(D) = 1$, $\mu_1(D) = \pi$, $\mu_2(D) = \pi$,
+  \[
+    \mu_3\bigl(K(r)\bigr) = \pi^2 \sum_{1 \le i \ne j \le n} r_i^2 r_j + \pi^3 \sum_{1 \le i < j < l \le n} r_i r_j r_l.
+  \]
+  Comparing coefficients gives $3\mu_{3,1}(D_1, D_1, D_2) = \pi^2$ and $6\mu_{3,0}(D_1, D_2, D_3) = \pi^3$, proving \eqref{eq:deg3-polydisk}.
+\end{itemize}
+
+(b) Suppose $\mu = c_0 \mu_{3,0} + c_1 \mu_{3,1}$ ($c_0 > 0$) satisfies cubic Brunn-Minkowski on $\KK(\CC^n)$. First, taking $W = \RR e_1$ ($k-2 = 1$, $d = n-1 \ge 2$) and $B_W = [-e_1, e_1]$, the exact same polynomial expansion as Theorem~\ref{thm:reduction}(a) gives $\nu(K) := \lim_{t \to \infty} t^{-1}\mu(K + t B_W) = 2(c_0 \mu_{2,0}^{(n-1)}(K) + c_1 \mu_{2,1}^{(n-1)}(K))$ for $K \in \KK(\CC^{n-1})$ (since adding $[-e_1,e_1]$ to a complex line in $\CC^{n-1}$ gives a $3$-plane with $\cos^2\psi = 1$, while adding it to an isotropic $2$-plane in $\CC^{n-1}$ gives an isotropic $3$-plane with $\cos^2\psi = 0$). By the reduction argument of Theorem~\ref{thm:reduction}(c) and the lower endpoint of \eqref{eq:spectral-window} at $d = n-1$, we obtain $c_1/c_0 \ge 2(n-2)/(2n-3)$.
+
+Second, for $t > 0$, set $K_t := D_1 + t D_3$ and $L_t := D_2 + t D_3$ inside $\CC^3 \subset \CC^n$, so $K_t + L_t = D_1 + D_2 + 2t D_3$. By \eqref{eq:deg3-polydisk},
+\[
+  \mu(K_t) = \mu(L_t) = c_1 \pi^2(t^2 + t), \qquad
+  \mu(K_t + L_t) = c_1 \pi^2(8t^2 + 4t + 2) + 2 c_0 \pi^3 t.
+\]
+Cubic Brunn-Minkowski $\mu(K_t + L_t)^{1/3} \ge 2\mu(K_t)^{1/3}$ is equivalent to $\mu(K_t + L_t) \ge 8\mu(K_t)$, i.e.,
+\[
+  \frac{\mu(K_t + L_t) - 8\mu(K_t)}{\pi^2} = 2t\,(c_0 \pi - 2 c_1) + 2 c_1 \ge 0 \qquad \forall t > 0.
+\]
+Dividing by $2t$ and letting $t \to \infty$ forces $c_0 \pi - 2 c_1 \ge 0$, i.e., $c_1/c_0 \le \pi/2$. Conversely, whenever $c_1/c_0 > \pi/2$, any finite $t > c_1/(2 c_1 - c_0 \pi)$ produces a strict violation $\mu(K_t + L_t) < 8\mu(K_t)$ (which persists on smooth strictly convex approximations).
+\end{proof}
+
+\section{Exact Machine-Checked Verification and Open Frontier}
+
+All algebraic identities, eigenvalue factorizations, threshold orderings, and rational enclosures involving $\pi$ are verified independently across four reproducible software layers in the companion repository (\url{https://github.com/lluiseriksson/unitary-brunn-minkowski}):
+\begin{enumerate}[label=(\alph*),nosep]
+  \item \textbf{Zero-float exact rational arithmetic} (\texttt{verify/verify\_zero\_float.py}, AST policy \texttt{(0, 0, 0)} with zero floating-point literals, zero floating-point imports, and zero floating-point casts). Transcendental bounds on $\pi$ are certified using Machin's identity $\pi = 16\arctan(1/5) - 4\arctan(1/239)$, where each series $\arctan(y) = \sum_{j=0}^\infty (-1)^j y^{2j+1}/(2j+1)$ satisfies $0 < y < 1$ and the exact alternating-series remainder bound $|R_N(y)| \le y^{2N+1}/(2N+1)$. With $N_1 = 26$ terms at $y = 1/5$ and $N_2 = 10$ terms at $y = 1/239$, we obtain an exact rational enclosure $[\pi_{\mathrm{lo}}, \pi_{\mathrm{hi}}]$ of width $\pi_{\mathrm{hi}} - \pi_{\mathrm{lo}} < 10^{-32}$ certifying:
+  \begin{itemize}[nosep]
+    \item Universal complex deficit $\frac{4 + \pi_{\mathrm{hi}}}{8} < \frac{8927}{10000} < 1$, and strict persistence on smoothed full-dimensional polydisks $K_\varepsilon = D_1 \times \varepsilon D_2$, $L_\varepsilon = \varepsilon D_1 \times D_2$ at $\varepsilon = 1/100$ in $\CC^2$ (margin $(1+\varepsilon)^2(1+\pi_{\mathrm{hi}}/4) < 4((1+\varepsilon^2)/2 + \varepsilon\pi_{\mathrm{lo}}/4)$).
+    \item Monotonicity $\frac{d}{d\pi}\!\left(\frac{(2n-1)\pi - 4(n-1)}{4(n-1)+\pi}\right) = \frac{8n(n-1)}{(4(n-1)+\pi)^2} > 0$, yielding exact rational brackets for the codimension-$2$ polydisk threshold \eqref{eq:codim2-polydisk} strictly between $(5n+2)/(9n-2)$ and $1$ for all $n \ge 2$.
+    \item Degree-$3$ strict ordering $\frac{2(n-2)}{2n-3} < \frac{6}{5} < \frac{4}{3} < \frac{\pi_{\mathrm{lo}}}{2} < \frac{\pi_{\mathrm{hi}}}{2} < 2$ and explicit finite-$t$ violations at $t = 100$ for $c_1/c_0 \in \{8/5, 2, 3\}$.
+    \item Direct rational verification of the Weingarten assembly (Theorem~\ref{thm:ball-barrier}), all $\HH_{p,q}$ eigenvalues up to $p+q \le 12$ and $d \le 10$ (Theorem~\ref{thm:reduction}), and the exact nullspace real-inner-product identity \eqref{eq:lag-miracle} on rational matrices (Theorem~\ref{thm:lagrangian}).
+  \end{itemize}
+  \item \textbf{$50$-digit high-precision verification} (\texttt{verify/hp\_check.py} using \texttt{mpmath} at $55$-digit working precision), independently confirming the two-disk integral \eqref{eq:two-disk-C2}, the Dirichlet integral \eqref{eq:im-dirichlet}, and the $SU(2)$ eigenvalue integral $\int_0^1 |\tau - b|\,d\tau = (1+\cos^2\theta)/4$ to $< 10^{-45}$.
+  \item \textbf{Adversarial unit tests} (\texttt{pytest -W error}, $11$ passing tests including negative controls verifying non-triggering inside the safe degree-$2$ and codimension-$2$ zones, universal $k \ge 3$ ball blindness, and polydisk safety for $\psi_0$ where $c_1/c_0 = 4/3 < \pi/2$).
+  \item \textbf{Constructive Lean 4.36.0 formalization} (\texttt{lean/UnitaryBM.lean}, \texttt{Init}-only with \texttt{-DwarningAsError=true}, zero \texttt{sorry}, \texttt{admit}, or \texttt{native\_decide}, and all $19$ universally quantified theorems audited in \texttt{AuditAxioms.lean} with axiom footprints strictly within $\{\texttt{propext}, \texttt{Quot.sound}\}$).
+\end{enumerate}
+
+\paragraph{Open Frontier.}
+Three sharply delineated questions remain open for future investigation:
+\begin{enumerate}[label=(\arabic*),nosep]
+  \item \emph{Degree $3$ gap:} Does cubic Brunn-Minkowski hold on $\Val_3^{U(n)}(\CC^n)$ throughout the intermediate band $6/5 < c_1/c_0 \le \pi/2$ (which contains the single-angle projection average $\psi_0$ at $c_1/c_0 = 4/3$, where $\cos^2\theta = 1 > 3(n+1)/(5n-1)$)?
+  \item \emph{Codimension-$2$ sufficiency:} For $n \ge 3$ and $k = 2n-2$, is the spectral threshold $\cos^2\theta \le (5n+2)/(9n-2)$ of Theorem~\ref{thm:codim2}(c) also sufficient for \eqref{eq:unitary-bm}?
+  \item \emph{Higher-degree isotropic and Lagrangian subspaces:} For $4 \le k \le n$, Theorem~\ref{thm:lagrangian} places $V_{\RR^k}$ identically on the lower degenerate-ellipticity boundary of Theorem~\ref{thm:reduction}. Does \eqref{eq:unitary-bm} hold globally for all isotropic and Lagrangian $k$-planes, or does a higher-order non-elliptic instability emerge at $k \ge 4$?
+\end{enumerate}
+
+\begin{thebibliography}{9}
+
+\bibitem{abardia_wannerer15}
+J.~Abardia and T.~Wannerer,
+\emph{Aleksandrov-Fenchel inequalities for unitary valuations of degree $2$ and $3$},
+Calc.\ Var.\ Partial Differential Equations \textbf{54} (2015), 1525 to 1550.
+
+\bibitem{aim_symconv}
+American Institute of Mathematics Problem List,
+\emph{Symmetry and convexity in geometric inequalities},
+Section 1, Problem 1.45, available at \url{http://aimpl.org/symconvgeomineq/1/}.
+
+\bibitem{alesker03}
+S.~Alesker,
+\emph{Hard Lefschetz theorem for valuations, complex integral geometry, and unitarily invariant valuations},
+J.\ Differential Geom.\ \textbf{63} (2003), 63 to 95.
+
+\bibitem{bernig_fu11}
+A.~Bernig and J.~H.~G.~Fu,
+\emph{Hermitian integral geometry},
+Ann.\ of Math.\ (2) \textbf{173} (2011), 907 to 945.
+
+\bibitem{klain00}
+D.~A.~Klain,
+\emph{Even valuations on convex bodies},
+Trans.\ Amer.\ Math.\ Soc.\ \textbf{352} (2000), 71 to 93.
+
+\bibitem{schneider14}
+R.~Schneider,
+\emph{Convex Bodies: The Brunn-Minkowski Theory},
+2nd ed., Encyclopedia of Mathematics and its Applications, vol.~151,
+Cambridge University Press, Cambridge, 2014.
+
+\end{thebibliography}
+
+\end{document}
